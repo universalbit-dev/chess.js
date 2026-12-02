@@ -10,25 +10,31 @@ on:
     - cron: '0 2 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: snyk-scan-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+
 jobs:
   snyk-scan:
     runs-on: ubuntu-latest
-    environment: snyk  
-    
+    timeout-minutes: 15
+    environment: snyk
+
     permissions:
       contents: read
       security-events: write
       actions: read
-    
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-      
+        uses: actions/checkout@v7
+
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
-      
+          cache: 'npm'
+
       - name: Verify Snyk token exists
         run: |
           if [ -z "${{ secrets.SNYK_TOKEN }}" ]; then
@@ -37,22 +43,27 @@ jobs:
           else
             echo "✅ SNYK_TOKEN secret is configured"
           fi
-      
+
       - name: Install dependencies
         if: hashFiles('package.json') != ''
-        run: npm install
-      
+        run: |
+          if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
       - name: Run Snyk to check for vulnerabilities
-        uses: snyk/actions/node@master
+        uses: snyk/actions/node@v1.0.0
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           args: --all-projects --severity-threshold=medium
-      
+
       - name: Run Snyk Monitor (track project)
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-        uses: snyk/actions/node@master
+        uses: snyk/actions/node@v1.0.0
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
