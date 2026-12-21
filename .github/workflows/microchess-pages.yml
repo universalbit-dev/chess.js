@@ -57,9 +57,11 @@ jobs:
 
       - name: Seed local base state file for CI verification
         run: |
-          cat <<'EOF' > microchess/randomchess.json
-          [{"process":"microchess-nn","message":"Initial state payload","status":"generated","timestamp":"2026-07-06T22:00:00.000Z","move_count":0,"result":"*","reason":"","final_fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","pgn":"","rng":"mulberry32","rng_version":null,"seed":"0000000000000000"}]
-          EOF
+          if [ ! -f microchess/randomchess.json ]; then
+            cat <<'EOF' > microchess/randomchess.json
+            [{"process":"microchess-nn","message":"Initial state payload","status":"generated","timestamp":"2026-07-06T22:00:00.000Z","move_count":0,"result":"*","reason":"","final_fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","pgn":"","rng":"mulberry32","rng_version":null,"seed":"0000000000000000"}]
+            EOF
+          fi
 
       - name: Stage distribution build artifacts in pages directory
         id: stage
@@ -122,6 +124,13 @@ jobs:
         with:
           name: github-pages
           path: ./pages
+
+      - name: Extract pages artifact if tarball
+        run: |
+          if [ -f ./pages/artifact.tar ]; then
+            tar -xf ./pages/artifact.tar -C ./pages
+            rm -f ./pages/artifact.tar
+          fi
 
       - name: Guard non-empty staged CDN directory
         run: |
