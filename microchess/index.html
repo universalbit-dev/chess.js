@@ -10,33 +10,41 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@4/assets/styles/cm-chessboard.css" />
 
   <style>
+    :root {
+      --bg-app: #0f111a;
+      --bg-card: #1a1c2a;
+      --border-card: #2b2e4a;
+      --text-primary: #d8dcf0;
+      --text-dim: #9aa3c2;
+    }
     body {
-      background-color: #0f111a;
-      color: #c3c7db;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
       font-family: 'Segoe UI', Tahoma, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     .card {
-      background-color: #1a1c2a;
-      border: 1px solid #2b2e4a;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
       border-radius: 8px;
     }
+    .text-dim { color: var(--text-dim) !important; }
     .metric-value {
-      font-size: 1.4rem;
-      font-weight: bold;
+      font-size: 1.25rem;
+      font-weight: 700;
       color: #00e676;
       transition: color 0.3s ease;
     }
-    @media (min-width: 576px) {
-      .metric-value { font-size: 1.8rem; }
+    @media (min-width: 768px) {
+      .metric-value { font-size: 1.5rem; }
     }
     .chart-container {
       position: relative;
-      height: 180px;
+      height: 185px;
       width: 100%;
     }
     @media (min-width: 768px) {
-      .chart-container { height: 220px; }
+      .chart-container { height: 225px; }
     }
     .board-box {
       max-width: 100%;
@@ -51,11 +59,11 @@
       justify-content: center;
     }
     .terminal-stream {
-      max-height: 160px;
+      max-height: 170px;
       overflow-y: auto;
     }
     @media (min-width: 992px) {
-      .terminal-stream { max-height: 215px; }
+      .terminal-stream { max-height: 220px; }
     }
     .animate-pulse { animation: pulseGlow 2s infinite alternate; }
     @keyframes pulseGlow {
@@ -86,14 +94,14 @@
         <i class="bi bi-cpu-fill me-2 text-info animate-pulse"></i>
         <span>MicroChess <span class="text-info fw-semibold d-none d-sm-inline">Console</span></span>
       </span>
-      <div class="d-flex align-items-center gap-3">
-        <a rel="me" href="https://mastodon.social/@UniversalBit" target="_blank" aria-label="Mastodon Profile" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #6364ff; box-shadow: 0 2px 8px rgba(0,0,0,0.4); text-decoration: none; overflow: hidden; transition: transform 0.2s ease, background 0.2s ease;">
-          <img src="https://cdn.jsdelivr.net/npm/social-media-icons@0.3.1/icons/mastodon.svg" alt="Mastodon" style="width: 20px; height: 20px; display: block; filter: invert(1) brightness(2);" />
+      <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <a rel="me" href="https://mastodon.social/@UniversalBit" target="_blank" aria-label="Mastodon Profile" class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 34px; height: 34px; background: #6364ff;">
+          <img src="https://cdn.jsdelivr.net/npm/social-media-icons@0.3.1/icons/mastodon.svg" alt="Mastodon" style="width: 18px; height: 18px; filter: invert(1) brightness(2);" />
         </a>
-        <a href="https://github.com/universalbit-dev/chess.js" target="_blank" aria-label="GitHub Repository" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #24292e; box-shadow: 0 2px 8px rgba(0,0,0,0.4); text-decoration: none; overflow: hidden; transition: transform 0.2s ease, background 0.2s ease;">
-          <i class="bi bi-github" style="font-size: 18px; color: #ffffff;"></i>
+        <a href="https://github.com/universalbit-dev/chess.js" target="_blank" aria-label="GitHub Repository" class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 34px; height: 34px; background: #24292e;">
+          <i class="bi bi-github" style="font-size: 17px; color: #ffffff;"></i>
         </a>
-        <span class="badge bg-success text-dark px-2 py-1 rounded-pill fw-bold small shadow-sm d-flex align-items-center" style="font-size: 0.75rem;">
+        <span id="sync-badge" class="badge bg-success text-dark px-2 py-1 rounded-pill fw-bold d-flex align-items-center" style="font-size: 0.75rem;">
           <i class="bi bi-activity me-1 animate-pulse"></i> Live Sync
         </span>
       </div>
@@ -105,6 +113,25 @@
   </div>
 
   <div class="container-fluid px-3">
+    <!-- Engine Stream Controls -->
+    <div class="card p-2 px-3 mb-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <button id="btn-engine-start" type="button" class="btn btn-sm btn-outline-success active">
+          <i class="bi bi-play-fill me-1"></i>Track
+        </button>
+        <button id="btn-engine-pause" type="button" class="btn btn-sm btn-outline-warning">
+          <i class="bi bi-pause-fill me-1"></i>Pause
+        </button>
+        <button id="btn-engine-reset" type="button" class="btn btn-sm btn-outline-danger">
+          <i class="bi bi-arrow-counterclockwise me-1"></i>Reset View
+        </button>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-3 small font-monospace">
+        <span id="stream-control-status" class="text-success">Status: Active calculation tracking...</span>
+        <span id="last-updated" class="text-dim">Last sync: --</span>
+      </div>
+    </div>
+
     <div class="row g-3">
       <div class="col-12 col-lg-5 col-xl-4 order-first order-lg-last">
         <div class="card p-3 shadow-sm position-sticky" style="top: 16px;">
@@ -114,36 +141,66 @@
           <div class="board-box shadow-lg">
             <div id="live-board" style="width: 100%;"></div>
           </div>
-          <div class="mt-2 text-center text-muted font-monospace lh-sm text-truncate w-100" id="game-meta" style="font-size: 0.7rem; letter-spacing: -0.2px;">
+          <div class="mt-2 text-center text-dim font-monospace lh-sm text-truncate w-100" id="game-meta" style="font-size: 0.72rem;">
             Awaiting system generation iterations...
           </div>
         </div>
       </div>
 
       <div class="col-12 col-lg-7 col-xl-8">
+        <!-- Primary KPIs -->
+        <div class="row g-2 mb-2">
+          <div class="col-4">
+            <div class="card p-2 text-center shadow-sm">
+              <div class="text-dim" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">RNG</div>
+              <div class="metric-value text-info text-truncate mt-1" id="epsilon-val">Loading...</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="card p-2 text-center shadow-sm">
+              <div class="text-dim" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">TD Loss</div>
+              <div class="metric-value text-danger mt-1" id="avg-loss">0.0000</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="card p-2 text-center shadow-sm">
+              <div class="text-dim" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">Score</div>
+              <div class="metric-value text-warning mt-1" id="game-result">*</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Engine Telemetry -->
         <div class="row g-2 mb-3">
-          <div class="col-4">
-            <div class="card p-2 text-center shadow-sm">
-              <div class="text-secondary" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">RNG</div>
-              <div class="metric-value text-info text-truncate mt-1" id="epsilon-val" style="font-size: 1.1rem;">Loading...</div>
+          <div class="col-6 col-sm-3">
+            <div class="card p-2 text-center">
+              <div class="text-dim" style="font-size: 0.62rem; font-weight: 700; text-transform: uppercase;">Moves</div>
+              <div id="metric-moves" class="font-monospace fw-bold text-white mt-1">0</div>
             </div>
           </div>
-          <div class="col-4">
-            <div class="card p-2 text-center shadow-sm">
-              <div class="text-secondary" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">TD Loss</div>
-              <div class="metric-value text-danger mt-1" id="avg-loss" style="font-size: 1.1rem;">0.0000</div>
+          <div class="col-6 col-sm-3">
+            <div class="card p-2 text-center">
+              <div class="text-dim" style="font-size: 0.62rem; font-weight: 700; text-transform: uppercase;">Epsilon</div>
+              <div id="metric-epsilon" class="font-monospace fw-bold text-info mt-1">0.000</div>
             </div>
           </div>
-          <div class="col-4">
-            <div class="card p-2 text-center shadow-sm">
-              <div class="text-secondary" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">Score</div>
-              <div class="metric-value text-warning mt-1" id="game-result" style="font-size: 1.1rem;">*</div>
+          <div class="col-6 col-sm-3">
+            <div class="card p-2 text-center">
+              <div class="text-dim" style="font-size: 0.62rem; font-weight: 700; text-transform: uppercase;">Win Rate</div>
+              <div id="metric-winrate" class="font-monospace fw-bold text-success mt-1">0.0%</div>
             </div>
           </div>
+          <div class="col-6 col-sm-3">
+            <div class="card p-2 text-center">
+              <div class="text-dim" style="font-size: 0.62rem; font-weight: 700; text-transform: uppercase;">Nodes / s</div>
+              <div id="metric-nps" class="font-monospace fw-bold text-warning mt-1">0</div>
+            </div>
+          </div>
+
           <div class="col-12">
             <div class="card p-2 px-3 shadow-sm">
-              <div class="text-secondary" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">Active FEN Vector</div>
-              <div id="fen-string" class="font-monospace text-warning mt-1 text-truncate" style="font-size: 0.75rem;">
+              <div class="text-dim" style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">Active FEN Vector</div>
+              <div id="fen-string" class="font-monospace text-warning mt-1 text-truncate" style="font-size: 0.78rem;">
                 Syncing streams...
               </div>
             </div>
@@ -157,14 +214,14 @@
           <div class="table-responsive terminal-stream">
             <table class="table table-dark table-borderless align-middle mb-0" style="table-layout: fixed;">
               <thead>
-                <tr class="text-secondary border-bottom border-secondary-subtle x-small" style="font-size: 0.7rem;">
+                <tr class="text-dim border-bottom border-secondary-subtle" style="font-size: 0.7rem;">
                   <th style="width: 25%">Time</th>
                   <th style="width: 75%">Ply Sequence</th>
                 </tr>
               </thead>
               <tbody id="log-stream-body" style="font-size: 0.75rem;">
                 <tr>
-                  <td colspan="2" class="text-center text-muted py-2">
+                  <td colspan="2" class="text-center text-dim py-2">
                     Awaiting broadcast...
                   </td>
                 </tr>
@@ -173,7 +230,6 @@
           </div>
         </div>
 
-        <!-- Dual Chart Analytics Suite -->
         <div class="row g-3 mb-3">
           <div class="col-12 col-md-6">
             <div class="card p-3 shadow-sm h-100">
@@ -210,3 +266,4 @@
   <script type="module" src="./dist/bundle.js"></script>
 </body>
 </html>
+
