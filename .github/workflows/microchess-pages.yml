@@ -141,3 +141,12 @@ jobs:
           publish_branch: cdn
           publish_dir: ./pages
           keep_files: false
+
+      - name: Purge jsDelivr CDN cache
+        run: |
+          REPO="${{ github.repository }}"
+          for path in "dist/bundle.js" "randomchess.json" "index.html"; do
+            url="https://purge.jsdelivr.net/gh/${REPO}@cdn/${path}"
+            echo "Purging ${url}"
+            curl -fsS --max-time 15 "${url}" || echo "::warning::jsDelivr purge failed for ${path}"
+          done
