@@ -44,8 +44,6 @@ jobs:
         working-directory: microchess
         env:
           NODE_ENV: production
-          JSONBIN_ACCESS_KEY: ${{ secrets.JSONBIN_ACCESS_KEY }}
-          JSONBIN_BIN_ID: ${{ secrets.JSONBIN_BIN_ID }}
         run: npm run build
 
       - name: Verify Webpack production assets and HTML entrypoint
