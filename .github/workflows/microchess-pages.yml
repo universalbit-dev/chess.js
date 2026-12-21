@@ -52,6 +52,7 @@ jobs:
         run: |
           test -f microchess/microchess.html
           test -d microchess/dist
+          test -f microchess/dist/bundle.js
           ls -la microchess/dist/
 
       - name: Seed local base state file for CI verification
@@ -121,6 +122,12 @@ jobs:
         with:
           name: github-pages
           path: ./pages
+
+      - name: Guard non-empty staged CDN directory
+        run: |
+          test -f ./pages/dist/bundle.js
+          test -f ./pages/randomchess.json
+          find ./pages -maxdepth 3 -type f
 
       - name: Push compiled assets to 'cdn' branch
         uses: peaceiris/actions-gh-pages@v4
