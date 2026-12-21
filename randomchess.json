@@ -297,5 +297,18 @@
     "seed": "a6f4683f75bd9c8d",
     "evaluation_score": 0.4814,
     "loss_metric": 3.050742
+  },
+  {
+    "process": "microchess-nn",
+    "timestamp": "2026-12-21T20:07:41.255Z",
+    "move_count": 60,
+    "result": "1/2-1/2",
+    "reason": "Move Limit Terminated",
+    "final_fen": "rn2kb1r/p3p3/7p/3n4/2p5/7P/P1Q3P1/4KNR1 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. e4 f5 2. Bc4 g5 3. f3 Bh6 4. Na3 Bf8 5. h3 h6 6. d3 fxe4 7. fxe4 c5 8. Bxg5 Qb6 9. Bf6 Nxf6 10. Nf3 Qa5+ 11. Nd2 Qxa3 12. Qc1 Qxb2 13. Nf1 Qxc2 14. Qxc2 Ng8 15. Kd1 d5 16. Rg1 dxc4 17. dxc4 Bf5 18. Rb1 Bc8 19. Rxb7 Bxb7 20. Rh1 Bd5 21. Rg1 Bb7 22. Rh1 Bd5 23. Rg1 Nf6 24. Ke1 Nxe4 25. Kd1 Nf6 26. Ke1 Bxc4 27. Qg6+ Kd8 28. Qc2 Ke8 29. Qxc4 Nd5 30. Qc2 c4 1/2-1/2",
+    "rng": "mulberry32",
+    "seed": "059d808d717d7fa0",
+    "evaluation_score": 0.4594,
+    "loss_metric": 2.884463
   }
 ]
