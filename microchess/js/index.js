@@ -163,6 +163,22 @@ function formatAge(isoTimestamp) {
   return `${diffHr}h ago`;
 }
 
+function clearPgnPlaceholders(logContainer) {
+  if (!logContainer) return;
+  const rows = Array.from(logContainer.querySelectorAll("tr"));
+  for (const row of rows) {
+    const txt = row.textContent || "";
+    if (
+      txt.includes("Dashboard layout reset") ||
+      txt.includes("Awaiting") ||
+      txt.includes("Initial state payload") ||
+      txt.includes("Resyncing latest telemetry cycle")
+    ) {
+      row.remove();
+    }
+  }
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // ─── DATA RENDERING & BACKFILL IMPLEMENTATION
 // ═══════════════════════════════════════════════════════════════════════════
@@ -208,6 +224,7 @@ function seedHistoricalTimelineData(historyArray) {
   const currentActiveGame = historyArray[historyArray.length - 1];
   if (currentActiveGame) {
     updateDashboardDomElements(currentActiveGame);
+    clearPgnPlaceholders(document.getElementById("log-stream-body"));
     processLivePgnDisplay(currentActiveGame.pgn, currentActiveGame.seed);
     board.setPosition(currentActiveGame.final_fen || START_FEN, false);
     lastRenderedSeed = currentActiveGame.seed;
@@ -291,14 +308,7 @@ function processLivePgnDisplay(pgnText, seed = "") {
 
   if (!movesOnly) return;
 
-  const currentText = logContainer.innerText || "";
-  if (
-    currentText.includes("Awaiting") ||
-    currentText.includes("Initial state payload") ||
-    currentText.includes("Dashboard layout reset")
-  ) {
-    logContainer.innerHTML = "";
-  }
+  clearPgnPlaceholders(logContainer);
 
   const cleanDisplay = movesOnly.length > 80 ? `${movesOnly.substring(0, 80)}...` : movesOnly;
   const timestamp = new Date().toLocaleTimeString();
@@ -440,6 +450,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       startBtn.classList.add("active");
       pauseBtn.classList.remove("active");
+
+      const logBody = document.getElementById("log-stream-body");
+      if (logBody) {
+        clearPgnPlaceholders(logBody);
+        if (logBody.children.length === 0) {
+          logBody.innerHTML = `
+            <tr class="font-monospace" style="font-size: 0.72rem;">
+              <td colspan="2" class="text-center text-info py-3">
+                <i class="bi bi-arrow-repeat me-2"></i>Resyncing latest telemetry cycle...
+              </td>
+            </tr>
+          `;
+        }
+      }
+
       checkEngineUpdateCycle();
     });
 
