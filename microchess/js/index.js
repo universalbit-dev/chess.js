@@ -253,11 +253,11 @@ function updateDashboardDomElements(targetRecord) {
   setText("metric-nps", npsStr);
 
   const seed = targetRecord.seed || "N/A";
-  const seedTag = seed === SEED_ZERO ? `${seed} (initial seed)` : seed;
+  const seedTag = seed === SEED_ZERO ? `${seed} (init)` : seed;
   const tdErrPart = Number.isFinite(Number(targetRecord.td_error))
-    ? ` | |δ|=${Number(targetRecord.td_error).toFixed(4)}`
+    ? ` | |δ| ${Number(targetRecord.td_error).toFixed(4)}`
     : "";
-  setText("game-meta", `Seed Context: ${seedTag} | Framework: ConvNetJS${tdErrPart}`);
+  setText("game-meta", `Seed: ${seedTag} | ConvNetJS${tdErrPart}`);
 
   const updatedEl = document.getElementById("last-updated");
   if (updatedEl) {
@@ -291,7 +291,12 @@ function processLivePgnDisplay(pgnText, seed = "") {
 
   if (!movesOnly) return;
 
-  if (logContainer.innerText.includes("Awaiting") || logContainer.innerText.includes("Initial state payload")) {
+  const currentText = logContainer.innerText || "";
+  if (
+    currentText.includes("Awaiting") ||
+    currentText.includes("Initial state payload") ||
+    currentText.includes("Dashboard layout reset")
+  ) {
     logContainer.innerHTML = "";
   }
 
