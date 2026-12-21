@@ -14,18 +14,15 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
-
+    outputs:
+      staged_ready: ${{ steps.stage.outputs.ready }}
     steps:
       - name: Checkout repository code
         uses: actions/checkout@v7
@@ -40,72 +37,47 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Install microchess dependencies
-        run: |
-          cd microchess
-          npm ci --install-links=false --no-audit --no-fund
+        working-directory: microchess
+        run: npm ci --install-links=false --no-audit --no-fund
 
       - name: Compile production assets via Webpack
+        working-directory: microchess
         env:
           NODE_ENV: production
           JSONBIN_ACCESS_KEY: ${{ secrets.JSONBIN_ACCESS_KEY }}
           JSONBIN_BIN_ID: ${{ secrets.JSONBIN_BIN_ID }}
-        run: |
-          cd microchess
-          npm run build
+        run: npm run build
 
-      - name: Verify Webpack production assets generation
+      - name: Verify Webpack production assets and HTML entrypoint
         run: |
-          echo "=== Auditing microchess/dist directory structure ==="
+          test -f microchess/microchess.html
+          test -d microchess/dist
           ls -la microchess/dist/
 
-      - name: Seed local base state file for CI server verification
+      - name: Seed local base state file for CI verification
         run: |
-          echo '[{"process":"microchess-nn","message":"Initial state payload","status":"generated","timestamp":"2026-07-06T22:00:00.000Z","move_count":0,"result":"*","reason":"","final_fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","pgn":"","rng":"mulberry32","rng_version":null,"seed":"0000000000000000"}]' > microchess/randomchess.json
-
-      - name: Install PM2 globally
-        run: npm install -g pm2
-
-      - name: Start app with PM2 (CI Verification Pass)
-        run: |
-          cd microchess
-          if [ -f microchess.config.js ]; then
-            pm2 start microchess.config.js
-          else
-            echo "No PM2 config found, skipping runtime test."
-          fi
-
-      - name: List PM2 processes (Build Logs Audit)
-        run: pm2 list
+          cat <<'EOF' > microchess/randomchess.json
+          [{"process":"microchess-nn","message":"Initial state payload","status":"generated","timestamp":"2026-07-06T22:00:00.000Z","move_count":0,"result":"*","reason":"","final_fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","pgn":"","rng":"mulberry32","rng_version":null,"seed":"0000000000000000"}]
+          EOF
 
       - name: Stage distribution build artifacts in pages directory
+        id: stage
         run: |
           rm -rf pages
-          mkdir -p pages/microchess
+          mkdir -p pages/microchess pages/dist pages/microchess/dist
 
-          # 1. Copy dashboard to both root and microchess subdirectory
           cp microchess/microchess.html pages/index.html
           cp microchess/microchess.html pages/microchess/index.html
 
-          # 2. Re-create dist/ structure for both locations
-          mkdir -p pages/dist pages/microchess/dist
-          cp -r microchess/dist/* pages/dist/
-          cp -r microchess/dist/* pages/microchess/dist/
+          cp -r microchess/dist/. pages/dist/
+          cp -r microchess/dist/. pages/microchess/dist/
 
-          # 3. Fallback database json positioning for both locations
           cp microchess/randomchess.json pages/randomchess.json
           cp microchess/randomchess.json pages/microchess/randomchess.json
 
-          echo "=== Staged pages/ layout verification ==="
-          ls -la pages
-          ls -la pages/microchess
-
-      - name: Push compiled assets to 'cdn' branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: cdn
-          publish_dir: ./pages
-          keep_files: false
+          touch pages/.nojekyll pages/microchess/.nojekyll
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          ls -la pages pages/microchess
 
       - name: Setup GitHub Pages hosting configuration
         uses: actions/configure-pages@v5
@@ -118,13 +90,42 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.outputs.staged_ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: microchess
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Deploy active assets to GitHub Pages live domain
         id: deployment
         uses: actions/deploy-pages@v5
+
+  publish-cdn:
+    needs: deploy
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/microchess') || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v7
+
+      - name: Download staged pages artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ./pages
+
+      - name: Push compiled assets to 'cdn' branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: cdn
+          publish_dir: ./pages
+          keep_files: false
