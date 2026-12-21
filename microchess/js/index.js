@@ -9,6 +9,8 @@ let lossChart = null;
 let evalChart = null;
 let isStreamTrackingActive = true;
 
+const SEED_ZERO = "0000000000000000";
+
 const board = new Chessboard(document.getElementById("live-board"), {
   position: "start",
   orientation: "white",
@@ -29,6 +31,7 @@ lossChart = new Chart(ctxLoss, {
         yAxisID: 'yWin',
         borderWidth: 2.5,
         pointRadius: 1,
+        pointHoverRadius: 4,
         tension: 0.25,
         fill: true
       },
@@ -41,6 +44,7 @@ lossChart = new Chart(ctxLoss, {
         borderWidth: 1.5,
         borderDash: [3, 3],
         pointRadius: 0,
+        pointHoverRadius: 3,
         tension: 0.35,
         fill: false
       }
@@ -89,6 +93,7 @@ if (evalCanvas) {
           backgroundColor: 'rgba(0, 230, 118, 0.08)',
           borderWidth: 2,
           pointRadius: 1.5,
+          pointHoverRadius: 4,
           tension: 0.25,
           fill: true
         }
@@ -116,6 +121,15 @@ if (evalCanvas) {
   });
 }
 
+function applyPointRadius(count) {
+  const isSingle = count <= 1;
+  lossChart.data.datasets[0].pointRadius = isSingle ? 4 : 1;
+  lossChart.data.datasets[1].pointRadius = isSingle ? 3 : 0;
+  if (evalChart) {
+    evalChart.data.datasets[0].pointRadius = isSingle ? 4 : 1.5;
+  }
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // ─── DATA RENDERING & BACKFILL IMPLEMENTATION
 // ═══════════════════════════════════════════════════════════════════════════
@@ -132,6 +146,8 @@ function seedHistoricalTimelineData(historyArray) {
   telemetryTicks = 0;
 
   const backfillSlice = historyArray.slice(-30);
+  applyPointRadius(backfillSlice.length);
+
   backfillSlice.forEach((record) => {
     if (!record) return;
     telemetryTicks++;
@@ -159,7 +175,7 @@ function seedHistoricalTimelineData(historyArray) {
   const currentActiveGame = historyArray[historyArray.length - 1];
   if (currentActiveGame) {
     updateDashboardDomElements(currentActiveGame);
-    processLivePgnDisplay(currentActiveGame.pgn);
+    processLivePgnDisplay(currentActiveGame.pgn, currentActiveGame.seed);
     board.setPosition(currentActiveGame.final_fen, false);
     lastRenderedSeed = currentActiveGame.seed;
   }
@@ -175,27 +191,44 @@ function updateDashboardDomElements(targetRecord) {
     ? Number(targetRecord.loss_metric).toFixed(4)
     : "0.0000";
 
-  document.getElementById("game-result").innerText = result;
-  document.getElementById("avg-loss").innerText = displayLoss;
-  document.getElementById("epsilon-val").innerText = rng;
-  document.getElementById("fen-string").innerText = fen;
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.innerText = value;
+  };
 
-  const metaContainer = document.getElementById("game-meta");
-  if (metaContainer) {
-    metaContainer.innerText = `Seed Context: ${targetRecord.seed || 'N/A'} | Framework: ConvNetJS`;
-  }
+  setText("game-result", result);
+  setText("avg-loss", displayLoss);
+  setText("epsilon-val", rng);
+  setText("fen-string", fen);
+
+  const seed = targetRecord.seed || "N/A";
+  const seedTag = seed === SEED_ZERO ? `${seed} (initial seed)` : seed;
+  setText("game-meta", `Seed Context: ${seedTag} | Framework: ConvNetJS`);
 }
 
-function processLivePgnDisplay(pgnText) {
+function processLivePgnDisplay(pgnText, seed = "") {
   const logContainer = document.getElementById("log-stream-body");
-  if (!logContainer || !pgnText) return;
+  if (!logContainer) return;
 
-  if (logContainer.innerText.includes("Awaiting")) {
+  const pgnLines = (pgnText || "").split("\n\n");
+  const movesOnly = (pgnLines[1] || pgnLines[0] || "").trim();
+
+  if (!movesOnly && seed === SEED_ZERO) {
+    logContainer.innerHTML = `
+      <tr class="font-monospace" style="font-size: 0.72rem;">
+        <td class="text-muted">seed</td>
+        <td class="text-secondary">Initial state payload — awaiting first completed game.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  if (!movesOnly) return;
+
+  if (logContainer.innerText.includes("Awaiting") || logContainer.innerText.includes("Initial state payload")) {
     logContainer.innerHTML = "";
   }
 
-  const pgnLines = pgnText.split("\n\n");
-  const movesOnly = pgnLines[1] || pgnLines[0] || "";
   const cleanDisplay = movesOnly.length > 70 ? `${movesOnly.substring(0, 70)}...` : movesOnly;
   const timestamp = new Date().toLocaleTimeString();
 
@@ -227,6 +260,7 @@ function appendLiveChartPoint(evaluationScore, lossMetric) {
     lossChart.data.datasets[0].data.shift();
     lossChart.data.datasets[1].data.shift();
   }
+  applyPointRadius(lossChart.data.labels.length);
   lossChart.update('none');
 
   if (evalChart) {
@@ -258,7 +292,6 @@ async function fetchJsonPayload(url, headers = {}) {
 }
 
 async function loadTelemetryPayload() {
-  // 1. Keyless static JSON served locally, from GitHub Pages, or from the cdn branch
   const localCandidates = [
     './randomchess.json',
     '../randomchess.json',
@@ -275,7 +308,6 @@ async function loadTelemetryPayload() {
     }
   }
 
-  // 2. Optional JSONBin fallback if credentials were injected at build time
   const BIN_ID = process.env.JSONBIN_BIN_ID;
   const ACCESS_KEY = process.env.JSONBIN_ACCESS_KEY;
   if (BIN_ID && ACCESS_KEY) {
@@ -305,7 +337,7 @@ async function checkEngineUpdateCycle() {
   } else if (dataPayload.final_fen && dataPayload.seed !== lastRenderedSeed) {
     lastRenderedSeed = dataPayload.seed;
     updateDashboardDomElements(dataPayload);
-    processLivePgnDisplay(dataPayload.pgn);
+    processLivePgnDisplay(dataPayload.pgn, dataPayload.seed);
     appendLiveChartPoint(dataPayload.evaluation_score, dataPayload.loss_metric);
     await board.setPosition(dataPayload.final_fen, true);
   }
@@ -363,8 +395,10 @@ document.addEventListener("DOMContentLoaded", () => {
           </tr>
         `;
       }
-      document.getElementById("game-result").innerText = "*";
-      document.getElementById("avg-loss").innerText = "0.0000";
+      const resEl = document.getElementById("game-result");
+      const lossEl = document.getElementById("avg-loss");
+      if (resEl) resEl.innerText = "*";
+      if (lossEl) lossEl.innerText = "0.0000";
       board.setPosition("start", true);
     });
   }
