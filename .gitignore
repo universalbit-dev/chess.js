@@ -5,3 +5,6 @@ temp/
 
 src/pgn.js
 src/pgn.d.ts
+
+microchess/certs/
+microchess/microchess.log

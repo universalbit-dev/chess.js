@@ -14,7 +14,7 @@
    ```
 
 **Install dependencies (this also prepares the `dist/` folder automatically):**
-   ```bash
+   ```js
    npm install
    ```
 ---
