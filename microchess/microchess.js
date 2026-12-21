@@ -2,7 +2,8 @@
  * microchess.js (Production 1-Hour Interval Daemon Engine)
  *
  * Runs a deep evaluation chess simulation once every 1 hour.
- * Employs instant array-slicing to eliminate disk I/O deadlocks completely.
+ * Works completely offline / keyless using atomic local JSON storage,
+ * with optional JSONBin cloud sync when credentials are provided.
  */
 const path = require('path');
 require('dotenv').config();
@@ -25,11 +26,20 @@ const OUTPUT_FILE = process.env.MICROCHESS_OUTPUT_FILE
   ? path.resolve(process.env.MICROCHESS_OUTPUT_FILE)
   : path.join(__dirname, 'randomchess.json');
 
+const MIRROR_FILE = process.env.MICROCHESS_MIRROR_FILE
+  ? path.resolve(process.env.MICROCHESS_MIRROR_FILE)
+  : null;
+
 const LOG_FILE = path.join(__dirname, 'microchess.log');
 
-const MAX_HISTORY_GAMES = 30; // Hard boundary: keeps exactly the last 30 games
-const MAX_MOVES = 60;         // Quick, tactical games to prevent 100-move draw stalls
+const MAX_HISTORY_GAMES = Math.max(1, parseInt(process.env.MICROCHESS_MAX_HISTORY, 10) || 30);
+const MAX_MOVES = Math.max(1, parseInt(process.env.MICROCHESS_MAX_MOVES, 10) || 60);
 const GENERATOR_INTERVAL = parseInt(process.env.MICROCHESS_GENERATOR_INTERVAL, 10) || 3600000; // 1 Hour
+const JSONBIN_SYNC_MODE = (process.env.MICROCHESS_JSONBIN_SYNC || 'auto').toLowerCase(); // auto | true | false
+const JSONBIN_TIMEOUT_MS = parseInt(process.env.MICROCHESS_JSONBIN_TIMEOUT_MS, 10) || 10000;
+
+fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
+fs.mkdirSync(path.dirname(LOG_FILE), { recursive: true });
 
 // Setup Logger Pipeline
 const logger = winston.createLogger({
@@ -47,10 +57,11 @@ const logger = winston.createLogger({
 // ═══════════════════════════════════════════════════════════════════════════
 // ─── NEURAL NETWORK MATRIX SETUP (CONVNETJS)
 // ═══════════════════════════════════════════════════════════════════════════
-const netLayerDefs = [];
-netLayerDefs.push({ type: 'input', out_sx: 1, out_sy: 1, out_depth: 64 });
-netLayerDefs.push({ type: 'fc', num_neurons: 32, activation: 'relu' });
-netLayerDefs.push({ type: 'regression', num_neurons: 1 });
+const netLayerDefs = [
+  { type: 'input', out_sx: 1, out_sy: 1, out_depth: 64 },
+  { type: 'fc', num_neurons: 32, activation: 'relu' },
+  { type: 'regression', num_neurons: 1 }
+];
 
 const neuralEvaluator = new convnetjs.Net();
 neuralEvaluator.makeLayers(netLayerDefs);
@@ -84,35 +95,47 @@ function boardToVolumeInput(board) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// ─── ATOMIC DISK & CLOUD STORAGE SYNCHRONIZATION
+// ─── ATOMIC DISK & OPTIONAL CLOUD STORAGE SYNCHRONIZATION
 // ═══════════════════════════════════════════════════════════════════════════
 async function atomicWriteJson(filePath, data) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
   const tmpPath = `${filePath}.${Date.now()}.${process.pid}.tmp`;
   await writeFile(tmpPath, JSON.stringify(data, null, 2) + os.EOL, 'utf8');
   await rename(tmpPath, filePath);
 }
 
 async function loadLogs() {
-  if (fs.existsSync(OUTPUT_FILE)) {
-    try {
-      const data = await readFile(OUTPUT_FILE, 'utf8');
-      const parsed = JSON.parse(data);
-      if (Array.isArray(parsed)) return parsed;
-    } catch (e) { 
-      return []; 
-    }
+  if (!fs.existsSync(OUTPUT_FILE)) return [];
+  try {
+    const data = await readFile(OUTPUT_FILE, 'utf8');
+    const parsed = JSON.parse(data);
+    if (Array.isArray(parsed)) return parsed;
+    logger.warn(`Existing ${OUTPUT_FILE} is not a JSON array; resetting history buffer.`);
+    return [];
+  } catch (e) {
+    logger.warn(`Failed to parse ${OUTPUT_FILE} (${e.message}); starting fresh history buffer.`);
+    return [];
   }
-  return [];
+}
+
+function isJsonBinConfigured() {
+  return Boolean(process.env.JSONBIN_BIN_ID && process.env.JSONBIN_ACCESS_KEY);
 }
 
 /**
- * Resilient JSONBin cloud synchronization with rate-limit/quota safeguards.
- * Prevents daemon crashes if request limits (e.g. 100k quota) are reached.
+ * Optional JSONBin cloud synchronization.
+ * Completely skipped in keyless/local-only mode.
  */
 async function syncToJsonBin(data) {
+  if (JSONBIN_SYNC_MODE === 'false' || JSONBIN_SYNC_MODE === 'off' || JSONBIN_SYNC_MODE === 'disabled') {
+    return;
+  }
+
   const binId = process.env.JSONBIN_BIN_ID;
   const accessKey = process.env.JSONBIN_ACCESS_KEY;
-  if (!binId || !accessKey) return;
+  if (!binId || !accessKey) {
+    return;
+  }
 
   try {
     const url = `https://api.jsonbin.io/v3/b/${binId}`;
@@ -122,12 +145,13 @@ async function syncToJsonBin(data) {
         'Content-Type': 'application/json',
         'X-Master-Key': accessKey
       },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(JSONBIN_TIMEOUT_MS)
     });
 
     if (!res.ok) {
       if (res.status === 429 || res.status === 403) {
-        logger.warn(`JSONBin quota or rate limit reached (${res.status}). Cloud sync skipped; local fallback storage active.`);
+        logger.warn(`JSONBin quota or rate limit reached (${res.status}). Local-only storage remains active.`);
       } else {
         logger.warn(`JSONBin sync returned non-OK status: ${res.status}`);
       }
@@ -154,7 +178,7 @@ async function runOnce() {
     if (!legalMoves || legalMoves.length === 0) break;
 
     let selectedMove = legalMoves[Math.floor(Math.random() * legalMoves.length)];
-    let currentVolume = boardToVolumeInput(chess.board());
+    const currentVolume = boardToVolumeInput(chess.board());
 
     let ultimateScore = chess.turn() === 'w' ? -Infinity : Infinity;
     for (let m = 0; m < legalMoves.length; m++) {
@@ -185,67 +209,82 @@ async function runOnce() {
   const finalOutputVector = neuralEvaluator.forward(finalVolume);
   const finalBoardAdvantageScore = 1 / (1 + Math.exp(-finalOutputVector.w[0]));
 
-  let pgnMoves = moves.map((m, idx) => (idx % 2 === 0 ? `${Math.floor(idx / 2) + 1}. ${m}` : m)).join(' ');
-  
-  let result = "1/2-1/2";
-  let reason = "Move Limit Terminated";
-  
-  if (chess.isCheckmate()) { result = chess.turn() === 'w' ? '0-1' : '1-0'; reason = 'Checkmate'; }
-  else if (chess.isStalemate()) { reason = 'Stalemate'; }
-  else if (chess.isDraw()) { reason = 'Draw'; }
+  const pgnMoves = moves
+    .map((m, idx) => (idx % 2 === 0 ? `${Math.floor(idx / 2) + 1}. ${m}` : m))
+    .join(' ');
+
+  let result = '1/2-1/2';
+  let reason = 'Move Limit Terminated';
+
+  if (chess.isCheckmate()) {
+    result = chess.turn() === 'w' ? '0-1' : '1-0';
+    reason = 'Checkmate';
+  } else if (chess.isStalemate()) {
+    reason = 'Stalemate';
+  } else if (chess.isDraw()) {
+    reason = 'Draw';
+  }
 
   const pgnHeaders = `[Event "ConvNetJS Periodic Engine Pass"]\n[Result "${result}"]\n[Reason "${reason}"]\n[PlyCount "${moves.length}"]`;
   const pgn = `${pgnHeaders}\n\n${pgnMoves} ${result}`;
-  const meanLossMetric = (calculationSteps > 0 && !isNaN(totalGameLoss)) ? (totalGameLoss / calculationSteps) : 0.015;
+  const meanLossMetric = (calculationSteps > 0 && !Number.isNaN(totalGameLoss))
+    ? (totalGameLoss / calculationSteps)
+    : 0.015;
 
-  // Structural type-safeties for Webpack frontend chart rendering guarantees
   const targetGameRecord = {
     process: 'microchess-nn',
     timestamp: new Date().toISOString(),
     move_count: moves.length,
-    result: result,
-    reason: reason,
+    result,
+    reason,
     final_fen: chess.fen(),
-    pgn: pgn,
+    pgn,
     rng: 'mulberry32',
-    seed: seed,
-    evaluation_score: isNaN(finalBoardAdvantageScore) ? 0.5000 : parseFloat(finalBoardAdvantageScore.toFixed(4)),
-    loss_metric: isNaN(meanLossMetric) ? 0.015000 : parseFloat(meanLossMetric.toFixed(6))
+    seed,
+    evaluation_score: Number.isNaN(finalBoardAdvantageScore) ? 0.5 : Number(finalBoardAdvantageScore.toFixed(4)),
+    loss_metric: Number.isNaN(meanLossMetric) ? 0.015 : Number(meanLossMetric.toFixed(6))
   };
 
-  // Low-overhead storage append & slide window slice trim
   let currentLogsArray = await loadLogs();
   currentLogsArray.push(targetGameRecord);
-  
+
   if (currentLogsArray.length > MAX_HISTORY_GAMES) {
     currentLogsArray = currentLogsArray.slice(-MAX_HISTORY_GAMES);
   }
 
-  // Save locally first (guarantees zero-deadlock persistence)
+  // Primary local persistence (no API key required)
   await atomicWriteJson(OUTPUT_FILE, currentLogsArray);
 
-  // Attempt syncing to cloud storage (safe against quota/rate limit exhaustion)
+  // Optional local mirror for static hosting / CDN staging
+  if (MIRROR_FILE) {
+    await atomicWriteJson(MIRROR_FILE, currentLogsArray);
+  }
+
+  // Optional cloud sync
   await syncToJsonBin(currentLogsArray);
 
-  logger.info(`Periodic chess game completed and processed. (seed=${seed}, result=${result}, moves=${moves.length})`);
+  logger.info(`Periodic chess game completed. (seed=${seed}, result=${result}, moves=${moves.length}, output=${OUTPUT_FILE})`);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ─── RUNTIME BACKGROUND DAEMON CONTROL INTERVAL
 // ═══════════════════════════════════════════════════════════════════════════
 (async function startup() {
-  logger.info(`Microchess daemon fully active. Scheduled execution frequency interval: ${GENERATOR_INTERVAL / 60000} minutes.`);
-  
+  const cloudActive = JSONBIN_SYNC_MODE !== 'false' && isJsonBinConfigured();
+  logger.info(
+    `Microchess daemon active. interval=${GENERATOR_INTERVAL / 60000}m, storage=local-atomic (${OUTPUT_FILE}), jsonbin=${cloudActive ? 'enabled' : 'disabled/keyless'}`
+  );
+
   while (true) {
     try {
       await runOnce();
-      
-      logger.info(`Sleeping for ${GENERATOR_INTERVAL / 3600000} hour before triggering next iteration calculation pass...`);
-      // Controlled sleep window to drop thread CPU utilization straight to 0%
+
+      logger.info(`Sleeping for ${(GENERATOR_INTERVAL / 3600000).toFixed(2)} hour(s) before next pass...`);
       await new Promise((resolve) => setTimeout(resolve, GENERATOR_INTERVAL));
     } catch (err) {
       logger.error(`Error encountered in calculation loop frame: ${err.message}`);
-      await new Promise((resolve) => setTimeout(resolve, 10000)); // Hold 10 seconds on fail
+      await new Promise((resolve) => setTimeout(resolve, 10000));
     }
   }
 })();
+
