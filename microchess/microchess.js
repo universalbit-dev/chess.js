@@ -2,7 +2,7 @@
  * microchess.js (Production 1-Hour Interval Daemon Engine — Enhanced TD & Telemetry)
  *
  * Runs a deep evaluation chess simulation once every 1 hour.
- * Works completely offline / keyless using atomic local JSON storage,
+ * Works completely offline / keyless using atomic local JSON storage + SQLite,
  * with optional JSONBin cloud sync when credentials are provided.
  */
 const path = require('path');
@@ -31,6 +31,14 @@ const MIRROR_FILE = process.env.MICROCHESS_MIRROR_FILE
   : null;
 
 const LOG_FILE = path.join(__dirname, 'microchess.log');
+
+const SQLITE_ENABLED = !['false', '0', 'off', 'disabled'].includes(
+  String(process.env.MICROCHESS_SQLITE_ENABLED ?? 'true').toLowerCase()
+);
+const TELEMETRY_SOURCE = process.env.MICROCHESS_SOURCE || 'local';
+const RUN_ONCE_ONLY =
+  process.argv.includes('--once') ||
+  ['true', '1', 'yes'].includes(String(process.env.MICROCHESS_ONCE ?? '').toLowerCase());
 
 const MAX_HISTORY_GAMES = Math.max(1, parseInt(process.env.MICROCHESS_MAX_HISTORY, 10) || 30);
 const MAX_MOVES = Math.max(1, parseInt(process.env.MICROCHESS_MAX_MOVES, 10) || 60);
@@ -61,6 +69,15 @@ const logger = winston.createLogger({
     new winston.transports.File({ filename: LOG_FILE, maxsize: 10 * 1024 * 1024 })
   ],
 });
+
+// Lazy ESM bridge for Node's SQLite writer module
+let dbModulePromise = null;
+function getDbModule() {
+  if (!dbModulePromise) {
+    dbModulePromise = import('./db/write-game.mjs');
+  }
+  return dbModulePromise;
+}
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ─── DETERMINISTIC SEEDED PRNG (MULBERRY32)
@@ -220,6 +237,17 @@ async function syncToJsonBin(data) {
   }
 }
 
+async function persistSqliteAndExport(record) {
+  if (!SQLITE_ENABLED) return;
+  try {
+    const { insertGame, exportRollingJson } = await getDbModule();
+    insertGame({ ...record, source: TELEMETRY_SOURCE });
+    exportRollingJson(OUTPUT_FILE, MAX_HISTORY_GAMES);
+  } catch (dbErr) {
+    logger.warn(`SQLite write failed (${dbErr.message}). JSON output remains active.`);
+  }
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // ─── CORE ENGINE COMPUTATION THREAD PASS
 // ═══════════════════════════════════════════════════════════════════════════
@@ -375,6 +403,7 @@ async function runOnce() {
   }
 
   await atomicWriteJson(OUTPUT_FILE, currentLogsArray);
+  await persistSqliteAndExport(targetGameRecord);
 
   if (MIRROR_FILE) {
     await atomicWriteJson(MIRROR_FILE, currentLogsArray);
@@ -383,7 +412,7 @@ async function runOnce() {
   await syncToJsonBin(currentLogsArray);
 
   logger.info(
-    `Periodic chess game completed. (seed=${seed}, result=${result}, moves=${moves.length}, nps=${nodesPerSec}, eps=${epsilon.toFixed(3)}, output=${OUTPUT_FILE})`
+    `Periodic chess game completed. (seed=${seed}, result=${result}, moves=${moves.length}, nps=${nodesPerSec}, eps=${epsilon.toFixed(3)}, sqlite=${SQLITE_ENABLED ? 'on' : 'off'}, output=${OUTPUT_FILE})`
   );
 }
 
@@ -393,8 +422,13 @@ async function runOnce() {
 (async function startup() {
   const cloudActive = JSONBIN_SYNC_MODE !== 'false' && isJsonBinConfigured();
   logger.info(
-    `Microchess daemon active. interval=${GENERATOR_INTERVAL / 60000}m, storage=local-atomic (${OUTPUT_FILE}), jsonbin=${cloudActive ? 'enabled' : 'disabled/keyless'}`
+    `Microchess daemon active. mode=${RUN_ONCE_ONLY ? 'once' : 'loop'}, interval=${GENERATOR_INTERVAL / 60000}m, sqlite=${SQLITE_ENABLED ? 'enabled' : 'disabled'}, source=${TELEMETRY_SOURCE}, storage=local-atomic (${OUTPUT_FILE}), jsonbin=${cloudActive ? 'enabled' : 'disabled/keyless'}`
   );
+
+  if (RUN_ONCE_ONLY) {
+    await runOnce();
+    return;
+  }
 
   while (true) {
     try {

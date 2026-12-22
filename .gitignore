@@ -8,3 +8,6 @@ src/pgn.d.ts
 
 microchess/certs/
 microchess/microchess.log
+
+# MicroChess local SQLite database
+microchess/data/*.sqlite*
