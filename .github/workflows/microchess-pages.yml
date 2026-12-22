@@ -66,6 +66,17 @@ jobs:
           NODE_NO_WARNINGS: '1'
         run: node microchess.js --once
 
+      - name: Export rolling randomchess.json from SQLite
+        if: hashFiles('microchess/data/microchess.sqlite') != ''
+        working-directory: microchess
+        env:
+          NODE_NO_WARNINGS: '1'
+        run: |
+          node --input-type=module -e "
+            import { exportRollingJson } from './db/write-game.mjs';
+            exportRollingJson('randomchess.json', 30);
+          "
+
       - name: Build production dashboard bundle
         working-directory: microchess
         env:
@@ -105,21 +116,23 @@ jobs:
             git rm -rf . >/dev/null 2>&1 || true
           fi
 
-          mkdir -p dist data
+          mkdir -p dist data microchess/dist
           cp "$GITHUB_WORKSPACE/microchess/dist/bundle.js" dist/bundle.js
           cp "$GITHUB_WORKSPACE/microchess/randomchess.json" randomchess.json
+          cp "$GITHUB_WORKSPACE/microchess/dist/bundle.js" microchess/dist/bundle.js
+          cp "$GITHUB_WORKSPACE/microchess/randomchess.json" microchess/randomchess.json
           if [ -f "$GITHUB_WORKSPACE/microchess/data/microchess.sqlite" ]; then
             cp "$GITHUB_WORKSPACE/microchess/data/microchess.sqlite" data/microchess.sqlite
           fi
 
-          git add dist/bundle.js randomchess.json
+          git add dist/bundle.js randomchess.json microchess/dist/bundle.js microchess/randomchess.json
           if [ -f data/microchess.sqlite ]; then
             git add data/microchess.sqlite
           fi
 
           if ! git diff --cached --quiet; then
             git commit -m "chore(cdn): update microchess bundle and telemetry snapshot"
-            git push origin cdn --force-with-lease
+            git push origin cdn
           else
             echo "No changes to publish to cdn branch."
           fi
@@ -127,8 +140,26 @@ jobs:
       - name: Purge jsDelivr cache
         if: success()
         run: |
-          curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@cdn/randomchess.json" || true
-          curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@cdn/dist/bundle.js" || true
+          PATHS=(
+            "randomchess.json"
+            "microchess/randomchess.json"
+            "dist/bundle.js"
+            "microchess/dist/bundle.js"
+            "data/microchess.sqlite"
+          )
+          for p in "${PATHS[@]}"; do
+            url="https://purge.jsdelivr.net/gh/${{ github.repository }}@cdn/${p}"
+            for attempt in 1 2 3; do
+              resp=$(curl -sS -w "\n%{http_code}" "$url" || true)
+              code=$(echo "$resp" | tail -n1)
+              body=$(echo "$resp" | sed '$d')
+              echo "Purge [$code] $url -> $body"
+              if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
+                break
+              fi
+              sleep $((attempt * 2))
+            done
+          done
 
   deploy:
     needs: build
