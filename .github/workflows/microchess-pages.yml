@@ -35,7 +35,12 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
+      - name: Install & build root chess.js
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Install microchess dependencies
         working-directory: microchess
         run: npm ci || npm install
 
@@ -120,7 +125,7 @@ jobs:
           fi
 
       - name: Purge jsDelivr cache
-        if: always()
+        if: success()
         run: |
           curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@cdn/randomchess.json" || true
           curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@cdn/dist/bundle.js" || true
@@ -135,3 +140,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
