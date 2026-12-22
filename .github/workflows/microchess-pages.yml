@@ -4,149 +4,134 @@ on:
   push:
     branches:
       - microchess
-    tags:
-      - 'v*.*.*'
+    paths:
+      - 'microchess/**'
+      - '.github/workflows/microchess-pages.yml'
+  schedule:
+    # Runs every hour at minute 0 (UTC)
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: microchess-pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    outputs:
-      staged_ready: ${{ steps.stage.outputs.ready }}
     steps:
-      - name: Checkout repository code
-        uses: actions/checkout@v7
+      - name: Checkout microchess branch
+        uses: actions/checkout@v4
+        with:
+          ref: microchess
 
-      - name: Set up Node.js Runtime Environment
-        uses: actions/setup-node@v7
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
-      - name: Install parent repository dependencies
-        run: npm ci --no-audit --no-fund
-
-      - name: Install microchess dependencies
+      - name: Install dependencies
         working-directory: microchess
-        run: npm ci --install-links=false --no-audit --no-fund
+        run: npm ci || npm install
 
-      - name: Compile production assets via Webpack
+      - name: Restore previous SQLite snapshot from cdn branch (if present)
+        run: |
+          mkdir -p microchess/data
+          git fetch origin cdn || true
+          if git show origin/cdn:data/microchess.sqlite > microchess/data/microchess.sqlite 2>/dev/null; then
+            echo "Restored microchess.sqlite from cdn branch."
+          else
+            rm -f microchess/data/microchess.sqlite
+            echo "No existing microchess.sqlite on cdn branch; starting fresh."
+          fi
+
+      - name: Run single CI telemetry tick (scheduled or manual dispatch)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        working-directory: microchess
+        env:
+          MICROCHESS_SOURCE: ci
+          MICROCHESS_SQLITE_ENABLED: 'true'
+          MICROCHESS_ONCE: 'true'
+          MICROCHESS_JSONBIN_SYNC: 'false'
+          NODE_NO_WARNINGS: '1'
+        run: node microchess.js --once
+
+      - name: Build production dashboard bundle
         working-directory: microchess
         env:
           NODE_ENV: production
         run: npm run build
 
-      - name: Verify Webpack production assets and HTML entrypoint
+      - name: Prepare Pages artifact
         run: |
-          test -f microchess/microchess.html
-          test -d microchess/dist
-          test -f microchess/dist/bundle.js
-          ls -la microchess/dist/
-
-      - name: Seed local base state file for CI verification
-        run: |
-          if [ ! -f microchess/randomchess.json ]; then
-            printf '%s\n' '[{"process":"microchess-nn","message":"Initial state payload","status":"generated","timestamp":"2026-07-06T22:00:00.000Z","move_count":0,"result":"*","reason":"","final_fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","pgn":"","rng":"mulberry32","rng_version":null,"seed":"0000000000000000"}]' > microchess/randomchess.json
+          rm -rf _site
+          mkdir -p _site/dist _site/data
+          cp microchess/microchess.html _site/index.html
+          cp microchess/dist/bundle.js _site/dist/bundle.js
+          cp microchess/randomchess.json _site/randomchess.json
+          if [ -f microchess/data/microchess.sqlite ]; then
+            cp microchess/data/microchess.sqlite _site/data/microchess.sqlite
           fi
 
-      - name: Stage distribution build artifacts in pages directory
-        id: stage
-        run: |
-          rm -rf pages
-          mkdir -p pages/microchess pages/dist pages/microchess/dist
-
-          cp microchess/microchess.html pages/index.html
-          cp microchess/microchess.html pages/microchess/index.html
-
-          cp -r microchess/dist/. pages/dist/
-          cp -r microchess/dist/. pages/microchess/dist/
-
-          cp microchess/randomchess.json pages/randomchess.json
-          cp microchess/randomchess.json pages/microchess/randomchess.json
-
-          touch pages/.nojekyll pages/microchess/.nojekyll
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-          ls -la pages pages/microchess
-
-      - name: Setup GitHub Pages hosting configuration
-        uses: actions/configure-pages@v5
-
-      - name: Upload compiled website deployment archive
-        uses: actions/upload-pages-artifact@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: './pages'
-          retention-days: 1
+          path: _site
+
+      - name: Publish bundle and snapshot to cdn branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          rm -rf /tmp/cdn-work
+          if git ls-remote --exit-code --heads origin cdn >/dev/null 2>&1; then
+            git worktree add /tmp/cdn-work origin/cdn
+            cd /tmp/cdn-work
+            git checkout -B cdn origin/cdn
+          else
+            git worktree add --detach /tmp/cdn-work
+            cd /tmp/cdn-work
+            git checkout --orphan cdn
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          mkdir -p dist data
+          cp "$GITHUB_WORKSPACE/microchess/dist/bundle.js" dist/bundle.js
+          cp "$GITHUB_WORKSPACE/microchess/randomchess.json" randomchess.json
+          if [ -f "$GITHUB_WORKSPACE/microchess/data/microchess.sqlite" ]; then
+            cp "$GITHUB_WORKSPACE/microchess/data/microchess.sqlite" data/microchess.sqlite
+          fi
+
+          git add dist/bundle.js randomchess.json
+          if [ -f data/microchess.sqlite ]; then
+            git add data/microchess.sqlite
+          fi
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(cdn): update microchess bundle and telemetry snapshot"
+            git push origin cdn --force-with-lease
+          else
+            echo "No changes to publish to cdn branch."
+          fi
+
+      - name: Purge jsDelivr cache
+        if: always()
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@cdn/randomchess.json" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}@cdn/dist/bundle.js" || true
 
   deploy:
     needs: build
-    if: needs.build.outputs.staged_ready == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     environment:
-      name: microchess
+      name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy active assets to GitHub Pages live domain
+      - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
-
-  publish-cdn:
-    needs: deploy
-    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/microchess') || startsWith(github.ref, 'refs/tags/v'))
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout repository code
-        uses: actions/checkout@v7
-
-      - name: Download staged pages artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: github-pages
-          path: ./pages
-
-      - name: Extract pages artifact if tarball
-        run: |
-          if [ -f ./pages/artifact.tar ]; then
-            tar -xf ./pages/artifact.tar -C ./pages
-            rm -f ./pages/artifact.tar
-          fi
-
-      - name: Guard non-empty staged CDN directory
-        run: |
-          test -f ./pages/dist/bundle.js
-          test -f ./pages/randomchess.json
-          find ./pages -maxdepth 3 -type f
-
-      - name: Push compiled assets to 'cdn' branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: cdn
-          publish_dir: ./pages
-          keep_files: false
-
-      - name: Purge jsDelivr CDN cache
-        run: |
-          REPO="${{ github.repository }}"
-          for path in "dist/bundle.js" "randomchess.json" "index.html"; do
-            url="https://purge.jsdelivr.net/gh/${REPO}@cdn/${path}"
-            echo "Purging ${url}"
-            curl -fsS --max-time 15 "${url}" || echo "::warning::jsDelivr purge failed for ${path}"
-          done
+        uses: actions/deploy-pages@v4
