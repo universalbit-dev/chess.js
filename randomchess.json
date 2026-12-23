@@ -1,20 +1,5 @@
 [
   {
-    "seed": "49f87eaf6722824f",
-    "timestamp": "2026-12-21T21:02:00.176Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "1n2rk1r/1p4p1/2q3p1/2P5/P3P3/P1P5/2b2PP1/B3K3 w - - 4 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 Nh6 2. b3 c5 3. e4 a5 4. Qh5 Ra7 5. a3 Nf5 6. Qxf7+ Kxf7 7. Bc4+ e6 8. Bxe6+ Ke8 9. Bxd7+ Bxd7 10. d4 Ne3 11. Nd5 a4 12. Nc7+ Kf7 13. Nb5 Ra6 14. Nd6+ Bxd6 15. c3 Bxh2 16. Rxh2 Re6 17. Rh4 Ree8 18. Ra2 Bb5 19. Rf4+ Ke7 20. Rf7+ Kxf7 21. Bb2 Be2 22. Ba1 Kf8 23. bxa4 Nc2+ 24. Rxc2 Qc8 25. Nh3 Bd1 26. dxc5 Bxc2 27. Nf4 Qc6 28. Ng6+ hxg6 29. Kf1 Rd8 30. Ke1 Re8 1/2-1/2",
-    "evaluation_score": 0.4869,
-    "loss_metric": 0.032828,
-    "td_error": 0.03655,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 1482
-  },
-  {
     "seed": "c94d2884ce36b425",
     "timestamp": "2026-12-21T21:07:01.317Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2521
+  },
+  {
+    "seed": "7297649c8e4b9f81",
+    "timestamp": "2026-12-23T11:04:00.984Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "4k2r/2p2pp1/3r1n1p/pp1pP3/P7/b2RP1P1/3P4/1N2KB1R w k - 2 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 Na6 2. Nf3 Rb8 3. Nd4 Ra8 4. e3 Nf6 5. Qh5 Nxh5 6. f4 h6 7. Nab5 Nb4 8. a4 Nd3+ 9. cxd3 b6 10. g3 Ba6 11. Ra3 Qc8 12. h4 Nf6 13. Rh3 d5 14. Rh1 Qb8 15. b4 Bxb5 16. Bb2 a5 17. Rc3 Bxd3 18. Rxd3 Nd7 19. Rh3 Qd8 20. Rh1 Ra6 21. Ba3 e6 22. Nb5 Qxh4 23. Rxh4 e5 24. Nc3 Nf6 25. Kf2 Bxb4 26. Ke1 Bxa3 27. Rh5 Ra8 28. Rh1 Ra6 29. fxe5 b5 30. Nb1 Rd6 1/2-1/2",
+    "evaluation_score": 0.481,
+    "loss_metric": 0.046732,
+    "td_error": 0.05943,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3646
   }
 ]
