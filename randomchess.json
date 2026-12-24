@@ -1,20 +1,5 @@
 [
   {
-    "seed": "16b6c81e61481f2d",
-    "timestamp": "2026-12-23T15:03:53.042Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "r2q3r/p1p3p1/n3kp1p/1p6/8/P2PKN2/P1P2P1P/1R6 w - - 9 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. e4 Nf6 2. Ke2 Rg8 3. Kf3 Nxe4 4. Kxe4 Rh8 5. Nf3 f6 6. Na3 Kf7 7. Ng5+ Kg6 8. Qh5+ Kxh5 9. g4+ Kxg4 10. Rg1+ Kh5 11. Rb1 h6 12. Be2+ Kg6 13. Nf3+ Kf7 14. Bc4+ e6 15. Bxe6+ Kxe6 16. Ke3 Bxa3 17. Rg4 Na6 18. bxa3 d5 19. Rb2 d4+ 20. Ke4 b5 21. Ne1 Kf7 22. d3 Bxg4 23. Be3 dxe3 24. Kxe3 Rb8 25. Kd2 Bf3 26. Nxf3 Rc8 27. Rb1 Rb8 28. Rb2 Ke6 29. Ke3 Rc8 30. Rb1 Ra8 1/2-1/2",
-    "evaluation_score": 0.4975,
-    "loss_metric": 0.045885,
-    "td_error": 0.05327,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 3120
-  },
-  {
     "seed": "a95407dba666f7a2",
     "timestamp": "2026-12-23T16:04:12.686Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 3212
+  },
+  {
+    "seed": "884f74c3abb9072c",
+    "timestamp": "2026-12-24T21:03:32.004Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "7r/qpp2p1p/3rp3/1p4bk/2P1K2P/8/PP6/R4BNR w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. h4 g6 2. Na3 d5 3. Rb1 Be6 4. Ra1 g5 5. f4 Kd7 6. fxg5 Kc6 7. Kf2 Kd7 8. Kf3 Kc6 9. d3 Bh6 10. Kf4 Kb6 11. Qd2 Qe8 12. Ke5 Nd7+ 13. Kf4 Ngf6 14. d4 Nh5+ 15. Kf3 Ne5+ 16. dxe5 Qb8 17. Qxd5 Bxd5+ 18. e4 Bxg5 19. Nc4+ Kc6 20. exd5+ Kxd5 21. Nb6+ axb6 22. c4+ Kxe5 23. Bf4+ Kf5 24. g4+ Kg6 25. gxh5+ Kxh5 26. Ke4 Qa7 27. Kd5 Rad8+ 28. Bd6 e6+ 29. Kd4 Rxd6+ 30. Ke4 b5 1/2-1/2",
+    "evaluation_score": 0.4811,
+    "loss_metric": 0.046149,
+    "td_error": 0.0603,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2199
   }
 ]
