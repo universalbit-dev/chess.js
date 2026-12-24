@@ -1,20 +1,5 @@
 [
   {
-    "seed": "a95407dba666f7a2",
-    "timestamp": "2026-12-23T16:04:12.686Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 35,
-    "final_fen": "r1bqkbn1/ppppp1p1/8/1Nn5/7R/2KP1P2/PPQ1P1P1/R4B2 b - - 10 18",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Draw\"]\n[PlyCount \"35\"]\n\n1. Na3 Na6 2. d3 h6 3. Bxh6 Rxh6 4. Qb1 Rb8 5. Kd2 Rh4 6. Nb5 Re4 7. Nh3 Rc4 8. Ng5 Rxc2+ 9. Qxc2 Ra8 10. h4 f6 11. Rh3 fxg5 12. f3 gxh4 13. Rxh4 Nc5 14. Kc3 Ne4+ 15. Kb3 Nc5+ 16. Kc3 Ne4+ 17. Kb3 Nc5+ 18. Kc3 1/2-1/2",
-    "evaluation_score": 0.5152,
-    "loss_metric": 0.050196,
-    "td_error": 0.06635,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2774
-  },
-  {
     "seed": "e7fdb91f5ed94c30",
     "timestamp": "2026-12-23T17:03:44.060Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2199
+  },
+  {
+    "seed": "2ae8172282258405",
+    "timestamp": "2026-12-24T22:03:48.111Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1r6/1pp5/p1k2p1p/2P4b/Pb3P1N/N2P4/7K/Rn3R2 w - - 2 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. g4 Nc6 2. Nf3 Nf6 3. Bh3 Rg8 4. O-O Nxg4 5. Bxg4 Rb8 6. h4 a6 7. b4 e5 8. Bb2 Qxh4 9. Nxh4 Bxb4 10. Bxd7+ Kxd7 11. f3 Ke6 12. Kh1 Na7 13. e3 Kd5 14. c4+ Kc6 15. Qc2 Bh3 16. c5 Nb5 17. Qg6+ f6 18. Qg4 Bxg4 19. Kh2 Bh5 20. Bxe5 h6 21. Bg3 g5 22. Bf4 gxf4 23. exf4 Rg2+ 24. Kh3 Rh2+ 25. Kxh2 Nc3 26. a4 Be8 27. Na3 Bh5 28. d3 Nb1 29. Kh1 Bxf3+ 30. Kh2 Bh5 1/2-1/2",
+    "evaluation_score": 0.4475,
+    "loss_metric": 0.052985,
+    "td_error": 0.07021,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3506
   }
 ]
