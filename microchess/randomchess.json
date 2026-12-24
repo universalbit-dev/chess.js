@@ -1,20 +1,5 @@
 [
   {
-    "seed": "a3896154809e3c6a",
-    "timestamp": "2026-12-23T14:04:04.131Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "5B2/1r1b1p1p/p4k2/1pp2BR1/P2P1P2/4N3/P2KP2P/7R w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 Nc6 2. Nb1 Rb8 3. Nh3 Ra8 4. Na3 Nh6 5. g4 a6 6. Nf4 Nb4 7. Nh5 Nxc2+ 8. Nxc2 Ng8 9. Ne3 Nh6 10. Qb3 Nf5 11. gxf5 e6 12. fxe6 Ke7 13. exd7 Kxd7 14. Nf6+ gxf6 15. Qc4 Ba3 16. bxa3 Qe7 17. Qa4+ b5 18. Qb4 Qxb4 19. a4 Qe7 20. f4 Ra7 21. d4 Qe6 22. Rb1 Qe7 23. Rg1 Rb7 24. Bh3+ f5 25. Kd2 Qg5 26. Rxg5 Rf8 27. Bxf5+ Ke7 28. Ba3+ Kf6 29. Bxf8 Bd7 30. Rh1 c5 1/2-1/2",
-    "evaluation_score": 0.564,
-    "loss_metric": 0.042438,
-    "td_error": 0.04339,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2218
-  },
-  {
     "seed": "16b6c81e61481f2d",
     "timestamp": "2026-12-23T15:03:53.042Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2485
+  },
+  {
+    "seed": "5e8de9a171a97b5d",
+    "timestamp": "2026-12-24T20:03:43.404Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "8/1p1p2p1/5p2/3k4/PP1p2Pp/R2K4/3P3P/2B5 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nf3 h6 2. Rg1 h5 3. Nd4 Rh6 4. e3 Nc6 5. Nb5 Nf6 6. Qf3 Rb8 7. Kd1 Ra8 8. Nxa7 Nd4 9. Bc4 Nxf3 10. Nc3 Nd5 11. Nxd5 Re6 12. Nxc8 Nxg1 13. Ncxe7 Qxe7 14. Ke1 Kd8 15. f3 Rxe3+ 16. Nxe3 Nxf3+ 17. Ke2 Qxe3+ 18. Kxe3 Bc5+ 19. Kxf3 Ra4 20. a3 h4 21. c3 Ke7 22. Ra2 Kd6 23. Kf4 Be3+ 24. Kxe3 Rxc4 25. a4 Rb4 26. Ra3 Kd5 27. Kd3 Rd4+ 28. cxd4 f6 29. g4 c5 30. b4 cxd4 1/2-1/2",
+    "evaluation_score": 0.4869,
+    "loss_metric": 0.045093,
+    "td_error": 0.05313,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3212
   }
 ]
