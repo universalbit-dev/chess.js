@@ -1,20 +1,5 @@
 [
   {
-    "seed": "397b4390c8063201",
-    "timestamp": "2026-12-23T03:04:06.321Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "r7/r2p1pb1/6k1/7p/2np2P1/4B3/P1P1PPK1/R4BR1 w - - 4 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 Nh6 2. Nb5 Rg8 3. Nxa7 Rh8 4. b4 b6 5. d3 Rxa7 6. Kd2 Bb7 7. Ke3 Ng4+ 8. Kd4 Nc6+ 9. Ke4 Na5+ 10. Kd4 c5+ 11. bxc5 e5+ 12. Kc3 Ke7 13. Be3 Ba6 14. d4 exd4+ 15. Kxd4 bxc5+ 16. Ke4 Bd3+ 17. Kf4 g5+ 18. Kxg4 h5+ 19. Kf3 Qa8+ 20. Kg3 Qc8 21. Kh3 Qc6 22. Qxd3 g4+ 23. Kg3 Qxg2+ 24. Kf4 Qxg1 25. Rxg1 Kf6 26. Qd4+ Kg6 27. h3 Bg7 28. hxg4 cxd4 29. Kf3 Rha8 30. Kg2 Nc4 1/2-1/2",
-    "evaluation_score": 0.4627,
-    "loss_metric": 0.050776,
-    "td_error": 0.07336,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2638
-  },
-  {
     "seed": "5f1007f4a7c74747",
     "timestamp": "2026-12-23T04:04:04.680Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2569
+  },
+  {
+    "seed": "a06d98a2d0894ffe",
+    "timestamp": "2026-12-24T09:04:00.679Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "2r2bn1/4p1p1/3p2P1/4k3/1P6/2P1P2r/1P6/2B1K1R1 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. a3 Nc6 2. Nc3 f5 3. Nh3 Kf7 4. Ra2 Rb8 5. Ng5+ Kf6 6. Nge4+ Ke5 7. d4+ Nxd4 8. Qxd4+ Kxd4 9. Rg1 Ra8 10. e3+ Ke5 11. Nd6 c6 12. Bd3 Qc7 13. Nxb7 Qb8 14. Bxf5 Qc7 15. Nd5 Qxb7 16. Nb4 Qxb4+ 17. axb4 Bb7 18. f4+ Kxf5 19. Rh1 Re8 20. Rxa7 Bc8 21. c3 d6 22. Rc7 h6 23. g4+ Ke6 24. h3 Rh7 25. Rxc6 Kf6 26. Rxc8 Rxc8 27. g5+ hxg5 28. fxg5+ Ke5 29. g6 Rh6 30. Rg1 Rxh3 1/2-1/2",
+    "evaluation_score": 0.4601,
+    "loss_metric": 0.050207,
+    "td_error": 0.05268,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3857
   }
 ]
