@@ -1,20 +1,5 @@
 [
   {
-    "seed": "87a4ebe7a23856fa",
-    "timestamp": "2026-12-24T13:03:44.916Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "3k2n1/2p2r2/2p1p2P/p1N5/P1b1N3/8/5K2/7R w - - 2 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. e4 Nc6 2. a4 Rb8 3. Qh5 g6 4. Qc5 d5 5. Qc3 dxe4 6. Qxc6+ bxc6 7. Nc3 Qxd2+ 8. Kxd2 Kd8 9. Nxe4 Rxb2 10. Kd1 Bb7 11. Bc4 Rb6 12. h4 a5 13. h5 Rb2 14. g4 Bh6 15. Be3 Bxe3 16. Ke1 Kc8 17. Rc1 Bxf2+ 18. Kxf2 Ba6 19. Rh3 Bxc4 20. Rh1 Ba6 21. hxg6 Ra2 22. gxf7 Rxc2+ 23. Ne2 Rxc1 24. Nxc1 h5 25. f8=Q+ Kd7 26. Qd8+ Kxd8 27. gxh5 Bc4 28. h6 Rh7 29. Nb3 e6 30. Nbc5 Rf7+ 1/2-1/2",
-    "evaluation_score": 0.4961,
-    "loss_metric": 0.048538,
-    "td_error": 0.05877,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2617
-  },
-  {
     "seed": "9f98e0e6867a93c8",
     "timestamp": "2026-12-24T14:03:54.407Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 1854
+  },
+  {
+    "seed": "8dd01f107da3ccc9",
+    "timestamp": "2026-12-25T19:03:21.300Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1rb5/pppp2p1/2r5/P1k1pp2/4P1p1/8/1PKbN2P/7R w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nh3 Nf6 2. Rg1 Rg8 3. Rh1 Na6 4. e4 Rb8 5. Bd3 Rh8 6. a4 e5 7. Rg1 Qe7 8. Rf1 Qc5 9. Ke2 Ke7 10. Rh1 Kd6 11. c3 Ng4 12. Qf1 h5 13. Bc2 Nxf2 14. c4 Ke7 15. Bd3 Rh6 16. g4 Nxd3 17. Kxd3 Kd6 18. Kc2 Rf6 19. d4 hxg4 20. dxc5+ Kxc5 21. Be3+ Kd6 22. Bc5+ Kxc5 23. a5 Be7 24. Qg1+ Kxc4 25. Ra4+ Nb4+ 26. Rxb4+ Bxb4 27. Nd2+ Bxd2 28. Qc5+ Kxc5 29. Ng1 Rc6 30. Ne2 f5 1/2-1/2",
+    "evaluation_score": 0.4671,
+    "loss_metric": 0.042214,
+    "td_error": 0.04519,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2887
   }
 ]
