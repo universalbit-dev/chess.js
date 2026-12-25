@@ -1,20 +1,5 @@
 [
   {
-    "seed": "e358495342d3f4ab",
-    "timestamp": "2026-12-24T15:03:26.747Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "n5k1/3p1p1p/8/8/3P1P2/2P2b1P/K4P2/7R w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nf3 Nf6 2. d4 g5 3. Bf4 Bh6 4. Bxg5 c5 5. Na3 Qb6 6. e3 Bg7 7. Ke2 e5 8. Kd3 c4+ 9. Kc3 Qxb2+ 10. Kxb2 c3+ 11. Kxc3 O-O 12. Rb1 b6 13. Rxb6 axb6 14. Bxf6 Bxf6 15. Be2 Rxa3+ 16. Kb2 Rxa2+ 17. Kxa2 Na6 18. c3 e4 19. Qb1 Be5 20. Qxb6 exf3 21. Ra1 Nc7 22. Qb7 Bxb7 23. Rh1 Ra8+ 24. Kb1 Be4+ 25. Bd3 Bxd3+ 26. Kb2 Ra2+ 27. Kxa2 Be2 28. gxf3 Bf4 29. exf4 Na8 30. h3 Bxf3 1/2-1/2",
-    "evaluation_score": 0.5234,
-    "loss_metric": 0.043503,
-    "td_error": 0.05172,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 4313
-  },
-  {
     "seed": "82d0e7e0ff4a0400",
     "timestamp": "2026-12-24T16:03:51.528Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2491
+  },
+  {
+    "seed": "3bec60bfb8a701f1",
+    "timestamp": "2026-12-25T21:03:30.289Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "8/4bp1p/1pk5/r1n3p1/p4r2/5P1R/P1P1PK2/3R4 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 g6 2. Ne4 a5 3. Nf6+ Nxf6 4. Rb1 Rg8 5. g4 Nxg4 6. d4 Nxh2 7. Rxh2 Rg7 8. Bh3 c6 9. Bxd7+ Qxd7 10. Bg5 a4 11. Bxe7 Qxe7 12. Rc1 Ra5 13. Nh3 Bxh3 14. Kd2 Rg8 15. Rxh3 Rg7 16. Kc3 Rg8 17. Rh2 g5 18. d5 Rg6 19. dxc6 Rf6 20. Qd2 Rf4 21. f3 Na6 22. Qd8+ Kxd8 23. b4 Qxb4+ 24. Kd3 Nc5+ 25. Ke3 Qe4+ 26. Kf2 Kc7 27. Rh3 Qe3+ 28. Kxe3 Kxc6 29. Kf2 Be7 30. Rd1 b6 1/2-1/2",
+    "evaluation_score": 0.4929,
+    "loss_metric": 0.047143,
+    "td_error": 0.06467,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3839
   }
 ]
