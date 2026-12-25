@@ -1,20 +1,5 @@
 [
   {
-    "seed": "d072f94373f38964",
-    "timestamp": "2026-12-24T17:03:27.131Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "1r3kr1/pp1b2p1/2p1p3/7p/PP2K1pP/2n3P1/2P2P2/5BR1 w - - 4 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 d6 2. Nh3 Qd7 3. Nb5 Qxb5 4. Rg1 Qg5 5. Nxg5 Nd7 6. Rh1 c6 7. Rg1 d5 8. Rb1 Ngf6 9. e3 Rg8 10. Qg4 Nxg4 11. Ke2 Nxe3 12. Kxe3 Nf6 13. g3 Bd7 14. a4 Rc8 15. b3 e6 16. Ba3 h5 17. Bxf8 Kxf8 18. Re1 Ng4+ 19. Kd3 d4 20. Re4 Ne5+ 21. Rxe5 f6 22. Re4 fxg5 23. h4 Rb8 24. Re3 dxe3 25. b4 exd2 26. Ke3 d1=N+ 27. Ke4 Nc3+ 28. Kf3 g4+ 29. Ke3 Nd5+ 30. Ke4 Nc3+ 1/2-1/2",
-    "evaluation_score": 0.4622,
-    "loss_metric": 0.041279,
-    "td_error": 0.0407,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 3054
-  },
-  {
     "seed": "54eb75a55659e7ef",
     "timestamp": "2026-12-24T18:04:10.106Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2774
+  },
+  {
+    "seed": "6265a3e50ef26005",
+    "timestamp": "2026-12-25T23:03:38.374Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "r1q5/p2p4/3p1rp1/1p3kP1/7P/1PP3n1/1B1P4/K7 w - - 4 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 Na6 2. Nh3 Nf6 3. Rg1 Rg8 4. Rh1 Rh8 5. b3 g6 6. c3 Ng4 7. e4 b5 8. Bd3 Bb7 9. Qf3 Qc8 10. Qxf7+ Kd8 11. Qxe7+ Kxe7 12. Bb2 Rg8 13. Ng5 Bxe4 14. Nxh7 Bxd3 15. h3 Nc5 16. Rb1 Ke6 17. Nxf8+ Qxf8 18. Kd1 Nxf2+ 19. Kc1 Nxb3+ 20. axb3 Nxh1 21. Ba1 Kf5 22. Nc4 Bxb1 23. g4+ Kg5 24. h4+ Kf6 25. Kxb1 Ng3 26. g5+ Kf5 27. Ka2 Qc8 28. Nd6+ cxd6 29. Bb2 Rf8 30. Ka1 Rf6 1/2-1/2",
+    "evaluation_score": 0.4574,
+    "loss_metric": 0.047474,
+    "td_error": 0.05227,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2502
   }
 ]
