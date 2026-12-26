@@ -1,20 +1,5 @@
 [
   {
-    "seed": "348914760e1694d8",
-    "timestamp": "2026-12-25T01:04:00.136Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "1r1k4/2p1pn2/P2p4/4pp2/1P5P/B1Kq1P2/P2P1PB1/1R1R4 w - - 3 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nh3 d6 2. Rg1 Nc6 3. Nc3 b6 4. Rb1 Bg4 5. Ng5 Nf6 6. b4 Bh5 7. h3 Bg4 8. Nce4 b5 9. Nxf6+ gxf6 10. Nxh7 Bf3 11. Nxf8 Rxf8 12. exf3 Rg8 13. Qe2 Rxg2 14. Bxg2 Kd7 15. h4 Qb8 16. Ra1 Ke8 17. Qe6 fxe6 18. Ke2 Ne5 19. Ke3 Kd8 20. Ke4 Nf7 21. Ba3 a6 22. Rab1 Qb7+ 23. Kd3 Rb8 24. c4 e5 25. Kc3 Qa8 26. Rgd1 Qc6 27. Kd3 f5 28. cxb5 Qd7 29. bxa6 Qb5+ 30. Kc3 Qd3+ 1/2-1/2",
-    "evaluation_score": 0.519,
-    "loss_metric": 0.041978,
-    "td_error": 0.04182,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2339
-  },
-  {
     "seed": "9fa2a6e1eb571843",
     "timestamp": "2026-12-25T02:04:38.799Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2630
+  },
+  {
+    "seed": "395dde325deb4f19",
+    "timestamp": "2026-12-26T07:04:24.856Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "2b2br1/p1rppkpp/1pp5/8/5P2/P2n4/2N3PB/RBK4R w - - 6 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 Nf6 2. c4 b6 3. Qa4 Rg8 4. Nf3 Na6 5. Kd1 Rb8 6. Ng5 Ng4 7. e3 Ra8 8. Bd3 c6 9. Nxf7 Nxe3+ 10. Ke2 Nxc4 11. Bb1 Nxd2 12. Kxd2 Kxf7 13. Qg4 Qc7 14. Kd1 Qxh2 15. Bf4 Qg1+ 16. Rxg1 Rb8 17. Nc2 Nc5 18. Bh2 Rb7 19. Rh1 Rc7 20. a3 Nd3 21. f4 Nf2+ 22. Kc1 Nxg4 23. Kd1 Nf2+ 24. Kc1 Nd3+ 25. Kd1 Nf2+ 26. Kc1 Nd3+ 27. Kd2 Nxb2 28. Kc1 Nd3+ 29. Kd1 Nf2+ 30. Kc1 Nd3+ 1/2-1/2",
+    "evaluation_score": 0.4771,
+    "loss_metric": 0.046134,
+    "td_error": 0.04936,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2428
   }
 ]
