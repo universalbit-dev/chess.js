@@ -1,20 +1,5 @@
 [
   {
-    "seed": "6b15619d9a8eac43",
-    "timestamp": "2026-12-25T22:03:43.479Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "2b4q/2ppp1b1/1r3p2/7p/P6k/3PP3/3P1P1n/R3K1N1 w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. a3 Nh6 2. Ra2 Rg8 3. Nc3 b6 4. b4 f6 5. Ra1 Nc6 6. e3 Nxb4 7. Qh5+ g6 8. Qxg6+ Rxg6 9. Bd3 Kf7 10. Bxg6+ Kxg6 11. Na4 Rb8 12. Nxb6 Nd3+ 13. cxd3 axb6 14. Ra2 Qe8 15. Kf1 Qd8 16. Ke1 Kg5 17. h4+ Kh5 18. Rh2 Rb7 19. g4+ Nxg4 20. Kf1 Nxh2+ 21. Ke1 Bg7 22. Ra1 Kxh4 23. a4 Kg5 24. Ke2 Ng4 25. Ba3 Nh2 26. Ra2 h5 27. Ke1 Qe8 28. Bc5 Kh4 29. Ra1 Qh8 30. Bxb6 Rxb6 1/2-1/2",
-    "evaluation_score": 0.4671,
-    "loss_metric": 0.047967,
-    "td_error": 0.05885,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2774
-  },
-  {
     "seed": "6265a3e50ef26005",
     "timestamp": "2026-12-25T23:03:38.374Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 3619
+  },
+  {
+    "seed": "d858e4862078fc45",
+    "timestamp": "2026-12-27T04:03:51.577Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1r5q/2pp3p/b1n2p2/ppB1k1P1/7p/PP2K1P1/2P1P3/RN5R w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nf3 Nf6 2. Rg1 Ng8 3. Nd4 Nf6 4. f4 Nc6 5. Na3 Rb8 6. Kf2 Ng4+ 7. Kf3 b5 8. Nb1 Nxh2+ 9. Ke3 Nxf1+ 10. Kf3 Nh2+ 11. Ke3 Na5 12. Nf3 Ng4+ 13. Kd4 Nc6+ 14. Ke4 Nf2+ 15. Ke3 Bb7 16. b3 g5 17. Ba3 f6 18. Bb4 a5 19. Nh4 gxh4 20. Kf3 Rg8 21. Ke3 Rg5 22. fxg5 e5 23. d4 Bc5 24. a3 Ke7 25. g3 Ba6 26. Qd2 Nh1 27. Bxc5+ Ke6 28. Rxh1 exd4+ 29. Qxd4 Qh8 30. Qe5+ Kxe5 1/2-1/2",
+    "evaluation_score": 0.5034,
+    "loss_metric": 0.040826,
+    "td_error": 0.04044,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2498
   }
 ]
