@@ -1,20 +1,5 @@
 [
   {
-    "seed": "395dde325deb4f19",
-    "timestamp": "2026-12-26T07:04:24.856Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "2b2br1/p1rppkpp/1pp5/8/5P2/P2n4/2N3PB/RBK4R w - - 6 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 Nf6 2. c4 b6 3. Qa4 Rg8 4. Nf3 Na6 5. Kd1 Rb8 6. Ng5 Ng4 7. e3 Ra8 8. Bd3 c6 9. Nxf7 Nxe3+ 10. Ke2 Nxc4 11. Bb1 Nxd2 12. Kxd2 Kxf7 13. Qg4 Qc7 14. Kd1 Qxh2 15. Bf4 Qg1+ 16. Rxg1 Rb8 17. Nc2 Nc5 18. Bh2 Rb7 19. Rh1 Rc7 20. a3 Nd3 21. f4 Nf2+ 22. Kc1 Nxg4 23. Kd1 Nf2+ 24. Kc1 Nd3+ 25. Kd1 Nf2+ 26. Kc1 Nd3+ 27. Kd2 Nxb2 28. Kc1 Nd3+ 29. Kd1 Nf2+ 30. Kc1 Nd3+ 1/2-1/2",
-    "evaluation_score": 0.4771,
-    "loss_metric": 0.046134,
-    "td_error": 0.04936,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2428
-  },
-  {
     "seed": "be92e7d6588f2bfb",
     "timestamp": "2026-12-26T08:04:07.858Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 3332
+  },
+  {
+    "seed": "c17853f76161767b",
+    "timestamp": "2026-12-27T13:03:20.283Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "r1k3r1/4bp2/p3p1pp/1pp1n3/8/BP1qK2N/2PNP1PP/R4B1R w - - 6 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. f4 Nh6 2. Kf2 Rg8 3. Qe1 Ng4+ 4. Kf3 Ne5+ 5. fxe5 b6 6. Nc3 Bb7+ 7. Kg3 Bc8 8. Kf2 h6 9. b3 Na6 10. d4 Nb8 11. Qd2 d6 12. Ke1 Be6 13. Qd1 Bxb3 14. Qd2 g6 15. axb3 Qc8 16. Ba3 Kd8 17. Kf2 dxe5 18. dxe5+ Nd7 19. Qd4 Qb8 20. Ne4 Kc8 21. Kf3 a6 22. Nd2 Nxe5+ 23. Ke4 c5 24. Rb1 b5 25. Qd8+ Kxd8 26. Kd5 Kc8 27. Ra1 e6+ 28. Ke4 Be7 29. Ke3 Qd6 30. Nh3 Qd3+ 1/2-1/2",
+    "evaluation_score": 0.4817,
+    "loss_metric": 0.038376,
+    "td_error": 0.03512,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 4679
   }
 ]
