@@ -1,20 +1,5 @@
 [
   {
-    "seed": "8dd01f107da3ccc9",
-    "timestamp": "2026-12-25T19:03:21.300Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "1rb5/pppp2p1/2r5/P1k1pp2/4P1p1/8/1PKbN2P/7R w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nh3 Nf6 2. Rg1 Rg8 3. Rh1 Na6 4. e4 Rb8 5. Bd3 Rh8 6. a4 e5 7. Rg1 Qe7 8. Rf1 Qc5 9. Ke2 Ke7 10. Rh1 Kd6 11. c3 Ng4 12. Qf1 h5 13. Bc2 Nxf2 14. c4 Ke7 15. Bd3 Rh6 16. g4 Nxd3 17. Kxd3 Kd6 18. Kc2 Rf6 19. d4 hxg4 20. dxc5+ Kxc5 21. Be3+ Kd6 22. Bc5+ Kxc5 23. a5 Be7 24. Qg1+ Kxc4 25. Ra4+ Nb4+ 26. Rxb4+ Bxb4 27. Nd2+ Bxd2 28. Qc5+ Kxc5 29. Ng1 Rc6 30. Ne2 f5 1/2-1/2",
-    "evaluation_score": 0.4671,
-    "loss_metric": 0.042214,
-    "td_error": 0.04519,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2887
-  },
-  {
     "seed": "99fa0e0298547303",
     "timestamp": "2026-12-25T20:03:51.053Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2889
+  },
+  {
+    "seed": "ca6085499e98394d",
+    "timestamp": "2026-12-27T01:03:41.890Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1n6/R2pkp1p/2p1p1p1/3Pb3/5P1P/2N1P2b/2P2R1P/3K4 w - - 1 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 b5 2. g3 a6 3. Rb1 Ra7 4. Nxb5 axb5 5. Bh3 Ra4 6. Kf1 Ra6 7. Qe1 Ra3 8. Kg2 Ra4 9. Qf1 Bb7+ 10. f3 Nf6 11. Ra1 Ba6 12. a3 Nh5 13. e3 Nf4+ 14. Kf2 Nxh3+ 15. Ke1 c6 16. Ne2 b4 17. f4 bxa3 18. Rg1 axb2 19. Rxa4 Rg8 20. Rg2 g6 21. Bxb2 e6 22. d4 Qh4 23. gxh4 Rg7 24. d5 Bc4 25. Bxg7 Bxg7 26. Nc3 Bxf1 27. Kd1 Be5 28. Re2 Ke7 29. Ra7 Nf2+ 30. Rxf2 Bh3 1/2-1/2",
+    "evaluation_score": 0.5056,
+    "loss_metric": 0.038554,
+    "td_error": 0.03771,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3079
   }
 ]
