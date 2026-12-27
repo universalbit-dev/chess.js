@@ -1,20 +1,5 @@
 [
   {
-    "seed": "3bec60bfb8a701f1",
-    "timestamp": "2026-12-25T21:03:30.289Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "8/4bp1p/1pk5/r1n3p1/p4r2/5P1R/P1P1PK2/3R4 w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 g6 2. Ne4 a5 3. Nf6+ Nxf6 4. Rb1 Rg8 5. g4 Nxg4 6. d4 Nxh2 7. Rxh2 Rg7 8. Bh3 c6 9. Bxd7+ Qxd7 10. Bg5 a4 11. Bxe7 Qxe7 12. Rc1 Ra5 13. Nh3 Bxh3 14. Kd2 Rg8 15. Rxh3 Rg7 16. Kc3 Rg8 17. Rh2 g5 18. d5 Rg6 19. dxc6 Rf6 20. Qd2 Rf4 21. f3 Na6 22. Qd8+ Kxd8 23. b4 Qxb4+ 24. Kd3 Nc5+ 25. Ke3 Qe4+ 26. Kf2 Kc7 27. Rh3 Qe3+ 28. Kxe3 Kxc6 29. Kf2 Be7 30. Rd1 b6 1/2-1/2",
-    "evaluation_score": 0.4929,
-    "loss_metric": 0.047143,
-    "td_error": 0.06467,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 3839
-  },
-  {
     "seed": "6b15619d9a8eac43",
     "timestamp": "2026-12-25T22:03:43.479Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 3360
+  },
+  {
+    "seed": "18ba386db4d063af",
+    "timestamp": "2026-12-27T03:04:27.672Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "2k2b1r/p4pp1/2pp4/4P3/2P5/3K4/Pn1P3N/R1B5 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nf3 d6 2. Rg1 Nc6 3. Ne5 Nxe5 4. g3 Nf3+ 5. exf3 e5 6. Bc4 Qf6 7. Kf1 Ke7 8. Bd3 h5 9. g4 hxg4 10. Rxg4 Bxg4 11. fxg4 Qf3 12. Nc3 Qxd1+ 13. Nxd1 Rh6 14. Ke2 Rh8 15. Ke3 Ke8 16. f4 Rxh2 17. Bb5+ c6 18. Kd3 Ke7 19. fxe5 Rh8 20. Ba6 Nh6 21. Bxb7 Kd8 22. Bxa8 Kc8 23. Bb7+ Kxb7 24. c4 Kc8 25. Ne3 Nxg4 26. Kc3 Nf2 27. Kd4 Kc7 28. Ng4 Nd1 29. Kd3 Kc8 30. Nh2 Nxb2+ 1/2-1/2",
+    "evaluation_score": 0.4787,
+    "loss_metric": 0.047004,
+    "td_error": 0.05623,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3619
   }
 ]
