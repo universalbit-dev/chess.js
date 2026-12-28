@@ -8,6 +8,13 @@ src/pgn.d.ts
 
 microchess/certs/
 microchess/microchess.log
+microchess/*.log
+microchess/*.tmp
+
+# MicroChess environment files
+microchess/.env
+microchess/.env.*
+!microchess/.env.example
 
 # MicroChess local SQLite database
 microchess/data/*.sqlite*
