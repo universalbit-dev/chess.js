@@ -1,20 +1,5 @@
 [
   {
-    "seed": "50485cc8ca25c476",
-    "timestamp": "2026-12-28T17:03:57.940Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "2b3k1/1pqpr3/4p1n1/7p/3P1B2/2P3PP/P4P2/2RKr1R1 w - - 1 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nh3 g6 2. Nf4 h5 3. Nc3 Nc6 4. Ne4 Rh7 5. Rg1 Nd4 6. Nd6+ cxd6 7. d3 e6 8. Nxg6 Rb8 9. c3 Ra8 10. Qa4 fxg6 11. Qb4 Bg7 12. Bf4 Nxe2 13. Kxe2 Kf8 14. Qxd6+ Ne7 15. Ke1 Be5 16. Rc1 Rf7 17. Qb4 Rb8 18. Qa4 Rh7 19. Qxa7 Kg8 20. Be2 Qf8 21. Qa4 Qd8 22. Qe4 Bxc3+ 23. bxc3 Ra8 24. Qxg6+ Nxg6 25. Kf1 Re7 26. h3 Ra4 27. Ke1 Re4 28. Kd1 Rxe2 29. d4 Qc7 30. g3 Re1+ 1/2-1/2",
-    "evaluation_score": 0.4346,
-    "loss_metric": 0.050644,
-    "td_error": 0.05802,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2448
-  },
-  {
     "seed": "fedd65e4c9591324",
     "timestamp": "2026-12-28T18:04:26.100Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 3952
+  },
+  {
+    "seed": "78b0ab9cc7c21351",
+    "timestamp": "2026-12-29T23:03:59.826Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "r1k2b1r/6p1/2p1N1p1/P6p/3P4/B1n5/4P1P1/4KB2 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. f4 Na6 2. a4 h6 3. Ra3 Rh7 4. Rg3 d5 5. Rg6 fxg6 6. a5 b5 7. Nc3 Rh8 8. Nxd5 Be6 9. b4 Qxd5 10. Nh3 Nc5 11. bxc5 Qh5 12. Nf2 Qxc5 13. c4 bxc4 14. Qa4+ c6 15. Nh3 Rh7 16. Qxc4 Qg1 17. Qd5 Qxh1 18. Kd1 Qxh2 19. Qc4 Qxf4 20. Qc5 Kd8 21. Qxe7+ Kc8 22. Qxa7 Qg5 23. Qd4 Qh5 24. Ng5 Qh1 25. Nxe6 Qh4 26. Qxh4 Rh8 27. Qe7 Nxe7 28. Ba3 Nd5 29. Ke1 Nc3 30. d4 h5 1/2-1/2",
+    "evaluation_score": 0.5329,
+    "loss_metric": 0.043594,
+    "td_error": 0.05056,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 3164
   }
 ]
