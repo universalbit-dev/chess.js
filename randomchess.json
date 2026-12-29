@@ -1,20 +1,5 @@
 [
   {
-    "seed": "2fed125064fde7d1",
-    "timestamp": "2026-12-28T14:04:13.805Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "2b5/p1rpkp2/1p6/2b4P/4P3/3P1r2/P1P5/1R1K4 w - - 2 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. g4 g6 2. Bh3 Bg7 3. Kf1 Na6 4. Qe1 Nc5 5. f3 Rb8 6. Qf2 Be5 7. Qxc5 b6 8. Qxe7+ Kxe7 9. Kf2 Rb7 10. b4 c6 11. Ba3 c5 12. e4 Qc7 13. d3 Bxh2 14. Ke2 Qe5 15. Nc3 Bxg1 16. Nd5+ Ke8 17. Nf6+ Ke7 18. Nxg8+ Rxg8 19. Kd2 Qh5 20. Rb1 Qxh3 21. Rxh3 h5 22. Rxh5 gxh5 23. gxh5 Rg3 24. Ke1 Kd6 25. Kd2 Ke7 26. bxc5 Rxf3 27. Bb2 Bxc5 28. Bf6+ Kf8 29. Be7+ Kxe7 30. Kd1 Rc7 1/2-1/2",
-    "evaluation_score": 0.4573,
-    "loss_metric": 0.049733,
-    "td_error": 0.0658,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2686
-  },
-  {
     "seed": "e859d96967340c71",
     "timestamp": "2026-12-28T15:04:03.907Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2541
+  },
+  {
+    "seed": "81704930f8be17ab",
+    "timestamp": "2026-12-29T20:04:13.893Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "3r1br1/ppp1p1pp/3p3P/8/k3PK2/1N3bPB/PP5n/R7 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 Nf6 2. Rb1 Ng4 3. c3 Na6 4. Qb3 Nb4 5. Qxf7+ Kxf7 6. Kd1 d6 7. h4 Kg6 8. Ke1 Bf5 9. Ra1 Qd7 10. h5+ Kg5 11. f4+ Kxf4 12. Rh2 Rg8 13. g3+ Ke4 14. Bh3 Rd8 15. h6 Nxh2 16. d3+ Kd5 17. e4+ Kc5 18. cxb4+ Kxb4 19. Bd2+ Kc5 20. Bb4+ Kxb4 21. Nc2+ Kb5 22. Nd4+ Kc5 23. Nb3+ Kb5 24. Ke2 Ka4 25. Ke1 Bg4 26. Kd2 Nf3+ 27. Ke3 Qe6 28. Kf4 Qxe4+ 29. dxe4 Nh2 30. Nf3 Bxf3 1/2-1/2",
+    "evaluation_score": 0.4923,
+    "loss_metric": 0.056319,
+    "td_error": 0.07584,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2017
   }
 ]
