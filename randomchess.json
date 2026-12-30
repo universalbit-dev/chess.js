@@ -1,20 +1,5 @@
 [
   {
-    "seed": "367099bf93e3912d",
-    "timestamp": "2026-12-29T17:03:47.037Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "5Nnr/6p1/8/p3p3/k6P/b2p2P1/3PP1R1/3K4 w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Na3 Nc6 2. Nb5 a5 3. Rb1 Nf6 4. f4 Ng8 5. g3 Nb4 6. Bg2 d5 7. Nxc7+ Kd7 8. Nxa8 Qc7 9. Nb6+ Qxb6 10. Bh3+ Kc7 11. Bxc8 Kd6 12. Bd7 Nxa2 13. Nh3 Nxc1 14. Ng5 Qc6 15. h4 Qxc2 16. Qxc2 Kxd7 17. Qc7+ Kxc7 18. Rxc1+ Kb6 19. Kd1 a4 20. Rh2 Ka5 21. Rc7 b6 22. Kc1 a3 23. bxa3 e5 24. fxe5 Bxa3+ 25. Kd1 d4 26. Rg2 Ka4 27. Rc5 d3 28. Nxh7 f6 29. Ra5+ bxa5 30. Nf8 fxe5 1/2-1/2",
-    "evaluation_score": 0.4837,
-    "loss_metric": 0.047782,
-    "td_error": 0.06236,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 3671
-  },
-  {
     "seed": "cb9b57caac3ed6c4",
     "timestamp": "2026-12-29T18:03:51.824Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2521
+  },
+  {
+    "seed": "b0c02bd37d2183f0",
+    "timestamp": "2026-12-30T23:03:34.166Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "3rk1n1/1pp3b1/p4p2/N2pn1p1/6K1/6P1/PPP1P3/R1B4R w - - 4 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nh3 d5 2. g4 Bxg4 3. Bg2 Bxh3 4. Kf1 Kd7 5. Bxh3+ Ke8 6. Kg1 h5 7. Kf1 Rh6 8. Kg2 Ra6 9. Na3 Rg6+ 10. Bg4 Rxg4+ 11. Kh3 Rg3+ 12. hxg3 Na6 13. Kh2 Nc5 14. g4 hxg4 15. Nc4 f6 16. Na5 g3+ 17. fxg3 Nd7 18. d4 e5 19. Rb1 Rb8 20. Kh3 exd4 21. Ra1 a6 22. Qxd4 g5 23. Qh4 Ra8 24. Qb4 Ra7 25. Qc5 Ra8 26. Re1 Bg7 27. Qd6 Nb6 28. Qxd8+ Rxd8 29. Rh1 Nc4 30. Kg4 Ne5+ 1/2-1/2",
+    "evaluation_score": 0.5047,
+    "loss_metric": 0.051558,
+    "td_error": 0.06032,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2503
   }
 ]
