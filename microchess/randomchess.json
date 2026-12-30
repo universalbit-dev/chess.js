@@ -1,20 +1,5 @@
 [
   {
-    "seed": "42873ed2018a734e",
-    "timestamp": "2026-12-29T09:03:51.965Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "2rr4/2pbp2k/2R5/1p1n2B1/1P1P4/p5P1/P3PP1P/2KR4 w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 Nc6 2. d3 Nd4 3. Nf3 g5 4. Nxd4 a5 5. g3 f5 6. b4 Kf7 7. Qd2 Kg7 8. Rg1 Kg6 9. Qxg5+ Kf7 10. Qh5+ Kg7 11. Nxf5+ Kf6 12. Bg5+ Kxf5 13. O-O-O a4 14. Qg4+ Kg6 15. Qh5+ Kg7 16. Qxh7+ Kxh7 17. Nd5 Bg7 18. Bh3 Bc3 19. Bxd7 Bb2+ 20. Kb1 Qxd7 21. Rc1 Qxd5 22. Kxb2 Bd7 23. Rgf1 Rc8 24. Rfe1 Qd4+ 25. c3 Qxc3+ 26. Rxc3 a3+ 27. Kc1 Nf6 28. Rd1 Rhd8 29. d4 Nd5 30. Rc6 b5 1/2-1/2",
-    "evaluation_score": 0.483,
-    "loss_metric": 0.042439,
-    "td_error": 0.05128,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 4037
-  },
-  {
     "seed": "d9fdab38e43564f0",
     "timestamp": "2026-12-29T10:03:49.375Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2580
+  },
+  {
+    "seed": "fc3adcd677207685",
+    "timestamp": "2026-12-30T15:03:56.289Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1nb5/4p1p1/1p2k1P1/2p1P3/p7/P3P3/PBP5/RN2K1N1 w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. e3 Nf6 2. Ke2 a5 3. g4 Ne4 4. f3 f5 5. Ke1 Rg8 6. fxe4 fxe4 7. Ba6 Nc6 8. Kf2 Kf7 9. Bc4+ Ke8 10. Ke1 h5 11. Bd5 Nb8 12. Bxe4 Ra6 13. Bg6+ Rxg6 14. gxh5 Rg5 15. e4 d5 16. h4 Qd6 17. hxg5 Rh8 18. g6 Rxh5 19. Qxh5 Qa3 20. Rh4 Kd7 21. Qh8 Kd6 22. e5+ Kd7 23. Qxf8 Ke6 24. Re4 dxe4 25. Qf1 e3 26. Qf7+ Kd7 27. Qe6+ Kxe6 28. bxa3 b6 29. Bb2 a4 30. dxe3 c5 1/2-1/2",
+    "evaluation_score": 0.539,
+    "loss_metric": 0.045242,
+    "td_error": 0.05706,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2528
   }
 ]
