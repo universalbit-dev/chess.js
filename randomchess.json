@@ -1,20 +1,5 @@
 [
   {
-    "seed": "7364198d5977820b",
-    "timestamp": "2026-12-30T04:04:27.774Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "rn2kb2/1p2p2r/p2p4/3p3p/3P1Pnp/1PK3P1/PBP1P3/3R4 w - - 6 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nf3 a6 2. Nc3 d6 3. Rb1 h5 4. h4 Rh7 5. Rh3 Qd7 6. Ra1 Qg4 7. Rg3 Bf5 8. Rxg4 c6 9. b3 Bxg4 10. Nd5 Bxf3 11. d4 cxd5 12. Kd2 g5 13. Kc3 Nf6 14. Kb4 Kd7 15. Bb2 Rh8 16. Qc1 Ke6 17. Qf4 Be4 18. Qxe4+ Kd7 19. Qe6+ fxe6 20. f4 Ne4 21. Ka4 Kd8 22. Kb4 gxh4 23. g3 Ra7 24. Re1 Ra8 25. Bh3 Nf6 26. Bxe6 Ke8 27. Bd7+ Nbxd7 28. Ra1 Nb8 29. Kc3 Rh7 30. Rd1 Ng4 1/2-1/2",
-    "evaluation_score": 0.5016,
-    "loss_metric": 0.040292,
-    "td_error": 0.04009,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2408
-  },
-  {
     "seed": "74669e6fd14747ef",
     "timestamp": "2026-12-30T05:04:03.846Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 3445
+  },
+  {
+    "seed": "2b9be21156840d4d",
+    "timestamp": "2026-12-31T10:03:38.397Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1n4n1/2q1bp2/5k2/4pPp1/Pp2P2r/5R2/R1KP3P/2B2B2 w - - 3 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. f3 a5 2. f4 e5 3. Nc3 Qf6 4. Nb5 b6 5. Nxc7+ Ke7 6. Nd5+ Ke6 7. Nc7+ Kf5 8. e4+ Kg6 9. Nh3 h5 10. Qxh5+ Rxh5 11. Nxa8 Rh8 12. Nxb6 Qxb6 13. Rb1 Kf6 14. Ra1 d5 15. b4 Rh4 16. Kd1 d4 17. Ng5 Bg4+ 18. Nf3 Bxf3+ 19. Be2 Bxg2 20. Bc4 Bf3+ 21. Be2 Nd7 22. Rf1 axb4 23. Bxf3 Rh3 24. Bg2 Be7 25. f5 g5 26. a4 Rh4 27. Rf3 d3 28. Ra2 dxc2+ 29. Kxc2 Nb8 30. Bf1 Qc7+ 1/2-1/2",
+    "evaluation_score": 0.5286,
+    "loss_metric": 0.043793,
+    "td_error": 0.05006,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2996
   }
 ]
