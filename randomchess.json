@@ -1,20 +1,5 @@
 [
   {
-    "seed": "08c6d912023cb894",
-    "timestamp": "2026-12-30T16:04:10.670Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "R7/3p3K/2p1pkp1/5p2/6P1/1pn4N/2P5/5b2 w - - 6 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 b5 2. Nf3 f5 3. Rg1 a6 4. h3 Nh6 5. d3 e6 6. Kd2 g6 7. Ke3 Rg8 8. b4 Bxb4 9. Kf4 Rf8 10. g3 Qe7 11. e4 c6 12. a3 Ng4 13. axb4 Qxb4 14. Rxa6 Nxf2 15. Kg5 Nxd1 16. Rxa8 Na6 17. Ba3 Qxe4 18. Bxf8 Kxf8 19. Kh6 Qf4+ 20. Ng5 Qxf1 21. Rxa6 Qxh3+ 22. Nxh3 Nxc3 23. g4 Bxa6 24. Kg5 h6+ 25. Kxh6 b4 26. Kg5 b3 27. Ra1 Bxd3 28. Ra8+ Kf7 29. Kh6 Bf1 30. Kh7 Kf6 1/2-1/2",
-    "evaluation_score": 0.5733,
-    "loss_metric": 0.044421,
-    "td_error": 0.04787,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2297
-  },
-  {
     "seed": "c8f23c53fcc4bdc8",
     "timestamp": "2026-12-30T17:03:47.179Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4677,
     "nodes_per_sec": 1983
+  },
+  {
+    "seed": "80293ef81254f1b3",
+    "timestamp": "2026-12-31T22:03:30.772Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "r1k4r/p3p2p/6p1/1p3p2/7P/3K4/1B3nP1/1N1Q2NR w - - 0 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. h4 c5 2. e4 Qb6 3. Ke2 Kd8 4. Kd3 Qb5+ 5. Kc3 Qxb2+ 6. Kc4 d5+ 7. Kxc5 b6+ 8. Kxd5 Nf6+ 9. Kc4 b5+ 10. Kc5 Nbd7+ 11. Kc6 Nb8+ 12. Kc5 Nxe4+ 13. Kd5 Be6+ 14. Kxe4 Qxa2 15. Rxa2 Kc8 16. Ra4 Bf5+ 17. Kxf5 g6+ 18. Ke4 f5+ 19. Kd3 Nc6 20. Ba3 Nb4+ 21. Kc3 Bg7+ 22. d4 Nd5+ 23. Kb2 Bxd4+ 24. c3 Bxc3+ 25. Kc1 Bb2+ 26. Bxb2 Nb6 27. Bd3 Nxa4 28. Kd2 Nc3 29. Be4 Nxe4+ 30. Kd3 Nxf2+ 1/2-1/2",
+    "evaluation_score": 0.4602,
+    "loss_metric": 0.051562,
+    "td_error": 0.06542,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2005
   }
 ]
