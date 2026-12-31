@@ -1,20 +1,5 @@
 [
   {
-    "seed": "74669e6fd14747ef",
-    "timestamp": "2026-12-30T05:04:03.846Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "4k3/1pp1bp2/3r3p/2p1p1p1/2P5/3N3P/7P/1B2K1R1 w - - 2 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. f4 Nf6 2. Kf2 a6 3. Ke1 h6 4. b4 d6 5. d3 g5 6. Qd2 Bh3 7. gxh3 a5 8. e4 axb4 9. Qxb4 Na6 10. Be2 Nxb4 11. c4 Qb8 12. f5 Rg8 13. Bf4 Rxa2 14. Rxa2 Nxa2 15. Bc1 Kd7 16. Bd1 Kc8 17. Bc2 Nxc1 18. Ne2 Nxe4 19. Nxc1 Qa7 20. Na3 e5 21. Bb1 Qd4 22. f6 Qxd3 23. Nxd3 Kd8 24. Nc2 Ke8 25. Ncb4 Rg6 26. Rg1 Be7 27. Kd1 Rxf6 28. Ke1 Nc5 29. Nxc5 dxc5 30. Nd3 Rd6 1/2-1/2",
-    "evaluation_score": 0.4918,
-    "loss_metric": 0.040691,
-    "td_error": 0.0427,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2670
-  },
-  {
     "seed": "23747dfaeb672813",
     "timestamp": "2026-12-30T06:05:36.239Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 2996
+  },
+  {
+    "seed": "59e566b92559deb8",
+    "timestamp": "2026-12-31T11:03:47.842Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "8/4p2p/1pB2npb/p5N1/3k4/P2P2P1/P3PP1P/R4R1K w - - 2 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nh3 Na6 2. Ng5 Rb8 3. Na3 c5 4. g3 Ra8 5. Nxf7 Qa5 6. Nxh8 Kd8 7. Nf7+ Ke8 8. Ng5 Qxa3 9. bxa3 c4 10. Bb2 Kd8 11. Bd4 Kc7 12. Qc1 Kc6 13. Bg2+ d5 14. Bxd5+ Kc7 15. Bf7 Bf5 16. Qd1 g6 17. Bc3 Bxc2 18. Qxc2 Rb8 19. d3 Bh6 20. Ba5+ b6 21. Qxc4+ Kb7 22. O-O bxa5 23. Bd5+ Kb6 24. Qxa6+ Kc7 25. Bc6 Rb7 26. Qxb7+ Kd6 27. Kh1 Ke5 28. Rae1 Kd4 29. Qb6+ axb6 30. Ra1 Nf6 1/2-1/2",
+    "evaluation_score": 0.4877,
+    "loss_metric": 0.038844,
+    "td_error": 0.03503,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2143
   }
 ]
