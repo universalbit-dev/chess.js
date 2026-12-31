@@ -1,20 +1,5 @@
 [
   {
-    "seed": "0566bce02dc9b410",
-    "timestamp": "2026-12-30T11:03:59.104Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "r1r5/p2p2p1/3kppb1/n1p5/PQ4N1/2PP2K1/1P6/R4nN1 w - - 0 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. h4 Nc6 2. Nc3 Nh6 3. d3 e6 4. Be3 Qxh4 5. Kd2 Bd6 6. Bc5 Bf4+ 7. Be3 Bxe3+ 8. Ke1 Bxf2+ 9. Kd2 Be3+ 10. Kxe3 Ng4+ 11. Kf3 Nh2+ 12. Rxh2 Na5 13. Rxh4 Ke7 14. Qb1 Kd6 15. Rc4 f6 16. e3 c5 17. Nd1 b6 18. a4 Bb7+ 19. e4 Bxe4+ 20. Kg3 Rhc8 21. Qa2 Bg6 22. c3 h5 23. Nf2 b5 24. Ng4 h4+ 25. Kh2 Rg8 26. Qb3 Rgc8 27. Qa2 bxc4 28. Qxc4 h3 29. Kg3 hxg2 30. Qb4 gxf1=N+ 1/2-1/2",
-    "evaluation_score": 0.4278,
-    "loss_metric": 0.051964,
-    "td_error": 0.05948,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 3120
-  },
-  {
     "seed": "8b4e2bc1f1aed94a",
     "timestamp": "2026-12-30T12:04:21.271Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 4601
+  },
+  {
+    "seed": "e7ace8cdad8f7412",
+    "timestamp": "2026-12-31T17:03:40.763Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1k6/4p3/4P1pp/1P3p2/p7/3R2PR/1K2PP2/5BN1 w - - 2 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. a4 Nc6 2. Nc3 d5 3. Nxd5 Qd6 4. c4 Qxd5 5. cxd5 Be6 6. dxe6 Nh6 7. d4 Nxd4 8. Qxd4 Rg8 9. Qc4 O-O-O 10. h4 c6 11. Bxh6 Rd1+ 12. Kxd1 f5 13. g3 Kc7 14. Rh3 gxh6 15. Qd5 cxd5 16. Kc1 Rg6 17. h5 d4 18. hxg6 hxg6 19. Ra2 b5 20. Ra1 Kc6 21. Ra3 Bg7 22. Rd3 Kc7 23. Rxd4 Kc8 24. Kb1 Kb7 25. Kc1 Kc8 26. Rd3 a5 27. axb5 Bxb2+ 28. Kd2 Bc1+ 29. Kxc1 a4 30. Kb2 Kb8 1/2-1/2",
+    "evaluation_score": 0.5117,
+    "loss_metric": 0.055893,
+    "td_error": 0.07899,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 4073
   }
 ]
