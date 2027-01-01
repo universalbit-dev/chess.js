@@ -1,20 +1,5 @@
 [
   {
-    "seed": "92f2b37c8e7aca97",
-    "timestamp": "2026-12-30T22:03:37.945Z",
-    "rng": "mulberry32",
-    "result": "1/2-1/2",
-    "move_count": 60,
-    "final_fen": "rn3r2/2pp4/5Bkp/pp1P2p1/3N4/1P1P4/5P2/RN2K3 w - - 7 31",
-    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. c4 g5 2. b3 Nh6 3. Qc2 a6 4. Qg6 b5 5. Qxf7+ Kxf7 6. e3 Kg6 7. Ke2 Kh5 8. Ke1 Qe8 9. g4+ Nxg4 10. Kd1 Kh6 11. a3 Qf7 12. Ke2 Qxc4+ 13. Kf3 Qd4 14. Ke2 Rg8 15. Kd1 Bb7 16. Bb2 Rh8 17. exd4 Bg2 18. Bxg2 Nxh2 19. Rxh2+ Kg6 20. Rh6+ Kf5 21. Rf6+ exf6 22. Be4+ Kxe4 23. d3+ Kf5 24. Ke1 Bxa3 25. Rxa3 a5 26. d5 h6 27. Bxf6 Kf4 28. Ne2+ Kf5 29. Nd4+ Kg6 30. Ra1 Rf8 1/2-1/2",
-    "evaluation_score": 0.5121,
-    "loss_metric": 0.041529,
-    "td_error": 0.0434,
-    "epsilon": 0.1364,
-    "win_rate": 0.4839,
-    "nodes_per_sec": 2521
-  },
-  {
     "seed": "b0c02bd37d2183f0",
     "timestamp": "2026-12-30T23:03:34.166Z",
     "rng": "mulberry32",
@@ -448,5 +433,20 @@
     "epsilon": 0.1364,
     "win_rate": 0.4839,
     "nodes_per_sec": 4503
+  },
+  {
+    "seed": "1da0d166c4c9da10",
+    "timestamp": "2027-01-01T04:03:54.983Z",
+    "rng": "mulberry32",
+    "result": "1/2-1/2",
+    "move_count": 60,
+    "final_fen": "1rb3nr/pp1ppk1p/3b1p2/2p5/4P3/5KQ1/PPPPBNP1/R1B1R3 w - - 5 31",
+    "pgn": "[Event \"ConvNetJS Periodic Engine Pass\"]\n[Result \"1/2-1/2\"]\n[Reason \"Move Limit Terminated\"]\n[PlyCount \"60\"]\n\n1. Nc3 Na6 2. Nb5 Rb8 3. Nh3 f6 4. f4 Kf7 5. Kf2 Ra8 6. Kg3 Ke8 7. Qe1 Kf7 8. Nd4 Nb4 9. e4 Rb8 10. Ba6 Nd5 11. Qe2 c6 12. Qd1 Qb6 13. Rg1 Qxd4 14. Rb1 Qf2+ 15. Kxf2 Ke6 16. Kg3 Kf7 17. Qe2 g5 18. Kf3 c5 19. Rd1 g4+ 20. Kg3 Bh6 21. Re1 Bxf4+ 22. Kf2 Bxh2 23. Qxg4 Ke8 24. Bd3 Ne3 25. Qh4 Ng4+ 26. Kf3 Kf7 27. Be2 Nf2 28. Nxf2 Ke8 29. Ra1 Bd6 30. Qg3 Kf7 1/2-1/2",
+    "evaluation_score": 0.4998,
+    "loss_metric": 0.039287,
+    "td_error": 0.03725,
+    "epsilon": 0.1364,
+    "win_rate": 0.4839,
+    "nodes_per_sec": 2414
   }
 ]
